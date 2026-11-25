@@ -46,48 +46,104 @@
   if (document.fonts) document.fonts.ready.then(fitWords);
   window.addEventListener("resize", fitWords);
 
-  /* ---------- Stack: covered cards recede slightly ---------- */
+  /* ---------- Stack: cards slide over each other (computers and tablets only) ---------- */
   const cards = Array.from(document.querySelectorAll("[data-stack] .svc"));
-  cards.forEach((c) => {
-    c.querySelector(".svc__head").addEventListener("click", () => {
+  const stackEl = document.querySelector("[data-stack]");
+  const stackedMQ = window.matchMedia("(min-width: 761px)");
+  const isStacked = () => stackedMQ.matches;
+
+  cards.forEach((c, idx) => {
+    const head = c.querySelector(".svc__head");
+    head.setAttribute("tabindex", "0");
+    const jump = () => {
+      if (!isStacked()) return;
       // scrolling to a sticky element needs its "natural" position
-      const stack = c.parentElement;
-      const idx = cards.indexOf(c);
-      let y = stack.getBoundingClientRect().top + window.scrollY;
+      let y = stackEl.getBoundingClientRect().top + window.scrollY;
       for (let i = 0; i < idx; i++) y += cards[i].offsetHeight + 28;
       const peek = parseFloat(getComputedStyle(c).getPropertyValue("--peek")) || 90;
       window.scrollTo({ top: y - 84 - idx * peek, behavior: reduceMotion ? "auto" : "smooth" });
-    });
+    };
+    head.addEventListener("click", jump);
+    head.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); jump(); } });
   });
+
   // A sticky card taller than the screen would be covered before its bottom
-  // half is seen. For those, stick by the bottom edge instead of the top.
+  // half is seen. Those stick by their bottom edge while they're in front,
+  // then slide back down to their own tab slot as the next card covers them,
+  // so the tab above is never left hidden. (The last card never needs this.)
   function fitSticky() {
     const vh = window.innerHeight;
     cards.forEach((c, i) => {
       c.style.top = "";
-      const natural = parseFloat(getComputedStyle(c).top);
+      c._nat = parseFloat(getComputedStyle(c).top);
+      c._bot = null;
+      if (!isStacked() || i === cards.length - 1) return;
       const h = c.offsetHeight;
-      if (natural + h > vh - 8) c.style.top = Math.round(Math.min(natural, vh - h - 16)) + "px";
+      if (c._nat + h > vh - 8) c._bot = Math.round(Math.min(c._nat, vh - h - 16));
+    });
+    settle();
+  }
+  function settle() {
+    const vh = window.innerHeight;
+    cards.forEach((c, i) => {
+      if (c._bot == null) return;
+      const next = cards[i + 1];
+      const nTop = next.getBoundingClientRect().top;
+      const p = Math.min(1, Math.max(0, (vh - nTop) / Math.max(1, vh - next._nat)));
+      c.style.top = Math.round(c._bot + (c._nat - c._bot) * p) + "px";
     });
   }
   fitSticky();
   if (document.fonts) document.fonts.ready.then(fitSticky);
   window.addEventListener("resize", fitSticky);
 
-  if (!reduceMotion && cards.length) {
+  // "02 / 04 — advertising" counter, so it's clear where you are
+  let progress = null;
+  if (cards.length && stackEl) {
+    progress = document.createElement("div");
+    progress.className = "stack-progress";
+    progress.setAttribute("aria-hidden", "true");
+    progress.innerHTML = `<span class="stack-progress__dots">${cards.map(() => "<i></i>").join("")}</span>
+      <span><b data-sp-n>01</b> / ${pad(cards.length)}</span>
+      <span class="stack-progress__hint">Click a tab above to go back</span>`;
+    document.body.appendChild(progress);
+  }
+
+  if (cards.length) {
     let tick = false;
     const onScroll = () => {
       tick = false;
-      for (let i = 0; i < cards.length - 1; i++) {
-        const cur = cards[i], next = cards[i + 1];
-        const a = cur.getBoundingClientRect(), b = next.getBoundingClientRect();
-        // how far the next card has travelled over this one (0..1)
-        const covered = Math.min(1, Math.max(0, (a.bottom - b.top) / Math.max(1, a.height)));
-        cur.style.transform = covered > 0 ? `scale(${(1 - covered * 0.03).toFixed(4)})` : "";
-        cur.style.filter = covered > 0 ? `brightness(${(1 - covered * 0.06).toFixed(3)})` : "";
+      const stacked = isStacked();
+      if (stacked) settle();
+      let current = 0;
+      for (let i = 0; i < cards.length; i++) {
+        const cur = cards[i];
+        const a = cur.getBoundingClientRect();
+        if (stacked && a.top <= parseFloat(getComputedStyle(cur).top) + 2) current = i;
+        const next = cards[i + 1];
+        let covered = 0;
+        if (next) {
+          const b = next.getBoundingClientRect();
+          // how far the next card has travelled over this one (0..1)
+          covered = Math.min(1, Math.max(0, (a.bottom - b.top) / Math.max(1, a.height)));
+        }
+        cur.classList.toggle("is-covered", stacked && covered > 0.05);
+        const fx = stacked && !reduceMotion && covered > 0;
+        cur.style.transform = fx ? `scale(${(1 - covered * 0.03).toFixed(4)})` : "";
+        cur.style.filter = fx ? `brightness(${(1 - covered * 0.06).toFixed(3)})` : "";
+      }
+      if (progress) {
+        const r = stackEl.getBoundingClientRect(), vh = window.innerHeight;
+        const on = stacked && r.top < vh * 0.5 && r.bottom > vh * 0.55;
+        progress.classList.toggle("is-on", on);
+        progress.classList.toggle("has-hint", on && current > 0);
+        progress.querySelector("[data-sp-n]").textContent = pad(current + 1);
+        progress.querySelectorAll("i").forEach((d, i) => d.classList.toggle("is-on", i <= current));
       }
     };
-    window.addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    const req = () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } };
+    window.addEventListener("scroll", req, { passive: true });
+    window.addEventListener("resize", req);
     onScroll();
   }
 

@@ -18,14 +18,12 @@
   const page = document.body.dataset.page || "home";
   const data = window.OTG_DATA || { regions: [], projects: [] };
 
-  /* ---------- Brand mark: a globe with one meridian and a pin ---------- */
+  /* ---------- Brand mark: the desk globe. Two versions: light stand for dark bars, slate stand for light bars ---------- */
   const MARK = `
-    <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <circle class="globe-line" cx="16" cy="16" r="13" stroke-width="1.6"/>
-      <ellipse class="globe-line" cx="16" cy="16" rx="5.6" ry="13" stroke-width="1.2"/>
-      <path class="globe-line" d="M3.5 12h25M3.5 20h25" stroke-width="1.2"/>
-      <circle cx="21.6" cy="10.4" r="3.4" fill="#C84B4B"/>
-    </svg>`;
+    <span class="brand__mark" aria-hidden="true">
+      <img class="brand__img brand__img--dark" src="img/logo-mark.png" alt="" width="53" height="80">
+      <img class="brand__img brand__img--light" src="img/logo-mark-light.png" alt="" width="53" height="80">
+    </span>`;
 
   /* ---------- Header ---------- */
   function renderNav() {
