@@ -1,0 +1,236 @@
+/* Hero, door band, service rows, gallery, FAQ, forms, area map. */
+
+.btn {
+  display: inline-block; padding: 0.85rem 1.35rem; min-height: 48px;
+  font-family: var(--font); font-weight: 800; font-size: 1.1rem; font-stretch: 110%; line-height: 1.2;
+  text-decoration: none; border: 3px solid var(--ink); cursor: pointer;
+  background: transparent; color: var(--ink); text-align: center;
+}
+.btn:hover { background: var(--ink); color: var(--white); }
+.btn-hot { background: var(--ember); box-shadow: 5px 5px 0 var(--ink); }
+.btn-hot:hover { background: var(--ember); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); transform: translate(3px, 3px); }
+.band-ink .btn:not(.btn-hot), .band-cab .btn:not(.btn-hot) { border-color: var(--white); color: var(--white); }
+.band-ink .btn:not(.btn-hot):hover, .band-cab .btn:not(.btn-hot):hover { background: var(--white); color: var(--ink); }
+.band-cab .btn-hot { color: var(--ink); box-shadow: 5px 5px 0 var(--cab-deep); }
+.band-ink .btn-hot { color: var(--ink); box-shadow: 5px 5px 0 #4b4b47; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; align-items: center; margin-top: 1.75rem; }
+
+/* Hero */
+.hero { display: grid; background: var(--paper); overflow: hidden; }
+.hero-copy { padding: clamp(2rem, 5vw, 4.5rem) var(--gutter) clamp(2rem, 4vw, 3.5rem); }
+.hero h1 .ember { display: block; }
+.hero-lede { font-size: clamp(1.2rem, 1.7vw, 1.55rem); line-height: 1.38; margin: 1.5rem 0 0; max-width: 34ch; }
+.hero-photo { position: relative; margin: 0; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 60%; aspect-ratio: 4 / 3; }
+.hero-photo figcaption {
+  position: absolute; left: 0; bottom: 1rem; background: var(--paper); padding: 0.3rem 0.8rem 0.25rem var(--gutter);
+  font-family: var(--mono); font-size: 0.92rem; border: 2px solid var(--ink); border-left: 0;
+}
+@media (min-width: 980px) {
+  .hero { grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); min-height: min(78vh, 780px); }
+  .hero-copy { padding-left: max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter))); align-self: center; }
+  .hero-photo img { aspect-ratio: auto; position: absolute; inset: 0; }
+  .hero-photo figcaption { padding-left: 0.8rem; }
+}
+
+/* Green band, lettered like the cab door */
+.door { background: var(--cab); color: var(--white); border-block: 4px solid var(--cab-deep); }
+.door dl { display: grid; gap: 1rem 2.5rem; margin: 0; padding-block: 1.4rem; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.door dt { font-family: var(--mono); font-size: 0.9rem; color: #bfd3c8; }
+.door dd { margin: 0; font-weight: 800; font-stretch: 112%; font-size: 1.2rem; color: #ff7a52; line-height: 1.2; }
+.door a { color: inherit; text-decoration: none; }
+.door a:hover { color: var(--white); }
+
+/* Owner note */
+.owner-photo { margin: 0; }
+.owner-photo img { width: 100%; border: 3px solid var(--ink); }
+.owner-photo figcaption { font-family: var(--mono); font-size: 0.92rem; margin-top: 0.5rem; }
+.signoff { font-family: var(--mono); font-weight: 700; margin-top: 1.25rem; }
+
+/* Estimator teaser */
+.teaser h2 { max-width: 15ch; }
+.addr-go { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; max-width: 40rem; }
+.addr-go input { flex: 1 1 16rem; }
+.town-tags { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; max-width: none; font-family: var(--mono); }
+.town-tags li { margin: 0; }
+
+/* Services as rows */
+.rows { border-top: 3px solid var(--ink); margin-top: 2rem; }
+.row { display: grid; gap: 0.6rem 2.5rem; padding-block: 1.75rem; border-bottom: 1px solid var(--rule); }
+.row p { margin: 0; }
+.row h3 a { color: var(--ink); text-decoration-color: var(--ember); }
+.row h3 a:hover { color: var(--ember-deep); }
+@media (min-width: 760px) { .row { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+
+/* Sign list */
+.signs { list-style: none; padding: 0; margin: 1.5rem 0 0; max-width: none; columns: 2 16rem; column-gap: 2.5rem; }
+.signs li { break-inside: avoid; padding: 0.6rem 0 0.6rem 1.5rem; border-top: 1px solid currentColor; position: relative; margin: 0; }
+.signs li::before { content: "x"; font-family: var(--mono); font-weight: 700; position: absolute; left: 0; color: var(--ember); }
+.band-cab .signs li::before { color: #ffb199; }
+
+/* Photos, deliberately uneven */
+.yard { display: grid; gap: 0.9rem; grid-template-columns: repeat(3, 1fr); margin-top: 2rem; }
+.yard figure { margin: 0; }
+.yard img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.yard figcaption { font-family: var(--mono); font-size: 0.88rem; margin-top: 0.3rem; }
+@media (min-width: 880px) {
+  .yard { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; max-width: 62rem; }
+  .yard figure:nth-child(even) { margin-top: 2.25rem; }
+}
+
+/* FAQ */
+.faq { margin-top: 1.5rem; border-top: 3px solid var(--ink); max-width: 56rem; }
+.faq details { border-bottom: 1px solid var(--rule); }
+.faq summary {
+  cursor: pointer; padding: 1.05rem 2.2rem 1.05rem 0; font-weight: 700; font-size: 1.15rem; list-style: none; position: relative;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 0.25rem; top: 0.8rem; font: 700 1.5rem var(--mono); color: var(--ember-deep); }
+.faq details[open] summary::after { content: "-"; }
+.faq details > div { padding-bottom: 1.1rem; }
+
+/* Prose pages */
+.prose h2 { margin: 2.5rem 0 0.9rem; font-size: clamp(1.6rem, 3vw, 2.4rem); }
+.prose h2:first-child { margin-top: 0; }
+.prose h3 { margin: 1.75rem 0 0.5rem; }
+.side-box { border: 3px solid var(--ink); background: var(--white); padding: 1.5rem; }
+.side-box h2, .side-box h3 { margin: 0 0 0.75rem; font-size: 1.35rem; }
+.side-box > :last-child { margin-bottom: 0; }
+.big-tel { font-weight: 800; font-size: clamp(1.5rem, 2.6vw, 2rem); font-stretch: 112%; color: var(--ink); text-decoration-color: var(--ember); white-space: nowrap; }
+.sources { font-size: 0.95rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 0.9rem; margin-top: 2rem; }
+
+table.plain { border-collapse: collapse; width: 100%; max-width: 40rem; margin: 1rem 0; font-size: 1rem; }
+table.plain th, table.plain td { text-align: left; padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid var(--rule); }
+table.plain th { font-family: var(--mono); border-bottom: 2px solid var(--ink); }
+
+/* Forms */
+label { display: block; font-weight: 700; margin-bottom: 0.3rem; }
+input, select, textarea {
+  width: 100%; font: inherit; padding: 0.75rem 0.85rem; background: var(--white); color: var(--ink);
+  border: 2px solid var(--ink); border-radius: 0; min-height: 48px;
+}
+.field { margin-bottom: 1.1rem; }
+.form-note { font-size: 0.95rem; color: var(--muted); }
+.form-status { font-weight: 700; margin-top: 1rem; }
+.pot { position: absolute; left: -9999px; }
+
+/* Service area map: truck green land, orange road */
+.area-map { margin: 0; background: var(--cab-deep); border: 3px solid var(--ink); display: grid; }
+.area-map svg { display: block; }
+.map-side { display: flex; flex-direction: column; background: var(--white); }
+.area-map figcaption { grid-column: 1 / -1; }
+@media (min-width: 1100px) {
+  .area-map { grid-template-columns: minmax(0, 680px) minmax(0, 1fr); }
+  .route-panel { flex: 1; align-content: start; grid-template-columns: 1fr !important; }
+  .route-panel dl { justify-content: flex-start !important; }
+}
+.area-map svg { width: 100%; }
+.area-map text { font-family: var(--font); }
+.area-map .land { fill: var(--cab); }
+.area-map .county { fill: none; stroke: #6f9a86; stroke-width: 1.5; stroke-dasharray: 2 7; stroke-linecap: round; }
+.area-map .lake { fill: var(--cab-deep); }
+.area-map .river { fill: none; stroke: var(--cab-deep); stroke-width: 3; }
+.area-map .road-minor, .area-map .road-mid, .area-map .road-major { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.area-map .road-minor { stroke: #4f7766; stroke-width: 1.2; }
+.area-map .road-mid { stroke: #7fa392; stroke-width: 2; }
+.area-map .road-major { stroke: var(--paper); stroke-width: 3; }
+.area-map .shield rect { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+.area-map .shield text { font-family: var(--mono); font-weight: 700; font-size: 15px; fill: var(--ink); }
+
+.area-map .pin { fill: var(--white); stroke: var(--ink); stroke-width: 2; }
+.area-map .pin-dot { fill: var(--ink); }
+.area-map .station.off text { font-family: var(--mono); font-weight: 700; font-size: 15px; fill: var(--white); }
+.area-map .station.on .pin { fill: var(--ember); stroke: var(--white); }
+.area-map .station.on .pin-dot { fill: var(--white); }
+.area-map .station.on text { fill: #ffb199; }
+.area-map .key .pin { fill: var(--white); stroke: var(--ink); stroke-width: 1.5; }
+.area-map .route { opacity: 0; pointer-events: none; }
+.area-map .route use { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.area-map .r-case { stroke: var(--white); stroke-width: 11; }
+.area-map .r-line { stroke: var(--ember); stroke-width: 6.5; }
+.area-map .route.on { opacity: 1; }
+.area-map .route.on use { stroke-dasharray: 1; animation: road-draw 1s cubic-bezier(.4,.1,.3,1) both; }
+@keyframes road-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.area-map .town { cursor: pointer; text-decoration: none; }
+.area-map .town circle:not(.hit) { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.area-map .town.major circle:not(.hit) { fill: var(--ember); }
+.area-map .town .hit { fill: transparent; stroke: none; }
+.area-map .town text {
+  fill: var(--white); font-size: 18px; font-weight: 500;
+  paint-order: stroke; stroke: var(--cab-deep); stroke-width: 4px; stroke-linejoin: round;
+}
+.area-map .town.major text { font-size: 23px; font-weight: 800; }
+.area-map .town:hover text, .area-map .town.on text { fill: #ffb199; }
+.area-map .town.on circle:not(.hit) { fill: var(--white); stroke: var(--ember); stroke-width: 4; }
+.area-map .town:focus-visible { outline: none; }
+.area-map .town:focus-visible text { text-decoration: underline; fill: #ffb199; }
+
+.area-map .yard rect { fill: var(--ink); stroke: var(--white); stroke-width: 3; }
+.area-map .yard text {
+  font-family: var(--mono); font-weight: 700; font-size: 17px; fill: var(--white);
+  paint-order: stroke; stroke: var(--cab-deep); stroke-width: 4px; stroke-linejoin: round;
+}
+.area-map .legend path { fill: none; stroke: var(--paper); stroke-width: 2.5; }
+.area-map .legend text { font-family: var(--mono); font-size: 15px; font-weight: 700; fill: var(--paper); }
+
+.town-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.8rem; background: var(--cab-deep); }
+.chip {
+  font: 700 0.95rem var(--font); padding: 0.45rem 0.7rem; min-height: 40px; cursor: pointer;
+  background: transparent; color: var(--white); border: 2px solid #6f9a86; border-radius: 0;
+}
+.chip:hover { border-color: var(--white); }
+.chip.on { background: var(--ember); border-color: var(--ember); color: var(--ink); }
+
+.route-panel { display: grid; gap: 0.5rem 1.75rem; padding: 1.1rem; background: var(--white); color: var(--ink); align-items: center; }
+.route-panel .tag { margin: 0 0 0.15rem; font-size: 0.85rem; }
+.route-panel h3 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); }
+.route-panel dl { display: flex; gap: 1.75rem; margin: 0; }
+.route-panel dt { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
+.route-panel dd { margin: 0; font-weight: 800; font-stretch: 112%; font-size: 1.35rem; line-height: 1.15; }
+.route-panel p { margin: 0; }
+.route-call { justify-self: start; margin-top: 0.5rem; }
+.route-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; font-weight: 700; }
+@media (min-width: 620px) {
+  .route-panel { grid-template-columns: auto auto; }
+  .route-panel dl { justify-content: flex-end; }
+}
+@media (min-width: 1100px) and (max-width: 1279px) {
+  /* Beside the map but still narrow: a little bigger, not so big it outgrows the map. */
+  .route-panel { gap: 1rem; padding: 1.5rem; }
+  .route-panel .tag { font-size: 0.95rem; }
+  .route-panel h3 { font-size: 2.2rem; }
+  .route-panel dd { font-size: 1.9rem; }
+  .route-panel p { font-size: 1.15rem; line-height: 1.45; }
+  .route-links { font-size: 1.15rem; }
+  .route-call { font-size: 1.15rem; }
+}
+@media (min-width: 1280px) {
+  /* Beside the map the panel is tall, so the text grows to fill it. */
+  .route-panel { gap: 1.4rem; padding: 2rem 2rem 2.25rem; }
+  .route-panel .tag { font-size: 1.1rem; }
+  .route-panel h3 { font-size: clamp(2.4rem, 3.6vw, 3.2rem); }
+  .route-panel dl { gap: 3rem; }
+  .route-panel dt { font-size: 1.1rem; }
+  .route-panel dd { font-size: 2.6rem; }
+  .route-panel p { font-size: 1.4rem; line-height: 1.45; }
+  .route-links { font-size: 1.45rem; gap: 0.5rem 2rem; }
+  .route-call { font-size: 1.45rem; padding: 1.1rem 1.8rem; margin-top: 0.5rem; }
+  .chip { font-size: 1.1rem; min-height: 48px; }
+}
+
+.area-map figcaption { font-family: var(--mono); font-size: 0.85rem; padding: 0.5rem 1.1rem; background: var(--white); border-top: 1px solid var(--rule); color: var(--muted); }
+.area-map figcaption a { color: var(--muted); }
+
+@media (max-width: 640px) {
+  .area-map .town text { font-size: 25px; }
+  .area-map .town.major text { font-size: 29px; }
+  .area-map .town circle:not(.hit) { r: 10px; }
+  .area-map .yard text, .area-map .shield { display: none; }
+}
+
+.town-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+.town-table th, .town-table td { text-align: left; padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid var(--rule); }
+.town-table th { font-family: var(--mono); border-bottom: 2px solid var(--ink); }
+
+.review-note { border-left: 6px solid var(--ember); padding-left: 1.1rem; }

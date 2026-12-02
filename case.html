@@ -32,7 +32,7 @@
   <main id="main" data-case></main>
   <footer data-footer></footer>
 
-  <script src="data/projects.js"></script>
+  <script src="data/projects.js?v=2"></script>
   <script>
   // Render the case study before site.js wires up reveals + nav theming.
   (function () {
@@ -43,6 +43,9 @@
     if (!p) { root.innerHTML = '<section class="page-hero" data-theme="dark"><div class="wrap"><h1 class="page-hero__title">Nothing here yet.</h1></div></section>'; return; }
 
     const region = data.regions.find((r) => r.id === p.region) || { name: "", id: "" };
+    // point search engines at this project's own address
+    const canon = document.querySelector('link[rel="canonical"]');
+    if (canon) canon.href = "https://ontheglobemarketing.com/case.html?p=" + encodeURIComponent(p.slug);
     const pad = (n) => String(n).padStart(2, "0");
     const cs = p.caseStudy || { sections: [] };
     const coord = ([lon, lat]) => `${Math.abs(lat).toFixed(2)}° ${lat >= 0 ? "N" : "S"}, ${Math.abs(lon).toFixed(2)}° ${lon >= 0 ? "E" : "W"}`;

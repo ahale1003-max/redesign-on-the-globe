@@ -106,6 +106,83 @@ window.OTG_DATA = {
           }
         ]
       }
+    },
+    {
+      slug: "stratford-sanitation",
+      client: "Stratford Sanitation LLC",
+      short: "Stratford Sanitation",
+      region: "wisconsin",
+      city: "Stratford, WI",
+      coords: [-90.07, 44.80],
+      year: "2026",
+      category: "Septic & Sanitation",
+      services: ["Business starter", "Website design", "Development", "Local SEO", "Price estimator"],
+      summary:
+        "Tanner Drexler drove the pump truck for years, then bought the business. We gave his brand-new company everything it needed to be found: a website, local search groundwork, and a price estimator that answers the first question before anyone picks up the phone.",
+
+      // Live, clickable copy of the site that lives in /projects/stratford-sanitation/
+      // (booking runs in sample mode here, so nothing reaches Tanner's calendar)
+      live: "projects/stratford-sanitation/index.html",
+      pages: [
+        { label: "Home", src: "projects/stratford-sanitation/index.html", shot: "img/work/stratford-index.jpg" },
+        { label: "Price Estimator", src: "projects/stratford-sanitation/cost-estimator/index.html", shot: "img/work/stratford-estimator.jpg" },
+        { label: "Service Area", src: "projects/stratford-sanitation/service-area/index.html", shot: "img/work/stratford-area.jpg" },
+        { label: "Septic Pumping", src: "projects/stratford-sanitation/septic-tank-pumping/index.html", shot: "img/work/stratford-pumping.jpg" }
+      ],
+      cover: "img/work/stratford-index.jpg",
+      mobileShot: "img/work/stratford-mobile.jpg",
+
+      caseStudy: {
+        lede:
+          "Tanner had the truck, the license and a route full of customers who already knew him as the driver. What he didn't have was any way to be found as the new owner. A new business needs more than a website, so we built him the whole starter kit.",
+        sections: [
+          {
+            label: "The starting point",
+            title: "A familiar driver with a brand-new name.",
+            body: [
+              "Tanner drove for Zabler Transport for four years, then bought the business and started Stratford Sanitation LLC. Plenty of people around Stratford had already had their tank pumped by him; they just didn't know the company had changed hands.",
+              "All he had online was a Facebook page. Someone searching for “septic pumping near me” had no way to find him, see what he charged or tell how far out he'd drive."
+            ]
+          },
+          {
+            label: "What we noticed",
+            title: "Nobody wants to call just to ask the price.",
+            body: [
+              "With septic work, the first two questions are always the same: what will it cost, and will you come out to me? Most local companies make you call to find out, and plenty of people simply don't.",
+              "And Tanner's best selling point isn't a slogan. It's him: the guy who owns the truck and answers his own phone. So the site is written in his voice, with real photos of his truck on his route instead of stock pictures."
+            ]
+          },
+          {
+            label: "The thinking",
+            title: "Answer the phone call before it happens.",
+            body: [
+              "The centerpiece is a price estimator. You put in your address and see the real drive from the nearest station on a map, along with the travel charge and a price for your tank size, laid out like a pump ticket.",
+              "Then we built for search from day one: a page for each service, a page for every town he covers, a septic care guide that answers the questions people actually type into Google, and clean structured data so Google and AI assistants know exactly who he is, where he works and what he does."
+            ]
+          },
+          {
+            label: "What we built",
+            title: "Everything a new business needs to get found.",
+            list: [
+              "A website written in Tanner's own voice, with real photos from his route",
+              "A price estimator with a live drive map and a pump-ticket price",
+              "Online booking built to drop jobs onto his Google Calendar",
+              "Service and town pages built around what people search for",
+              "A septic care guide that answers common questions",
+              "Local SEO groundwork: business listing data, sitemap, and AI-ready pages",
+              "A launch plan for his Google Business Profile and reviews",
+              "Mobile-first, with a call button always one tap away"
+            ]
+          },
+          {
+            label: "Where it goes next",
+            title: "From starter kit to steady calls.",
+            body: [
+              "With the foundation in place, the next steps are his Google Business Profile, a steady flow of reviews from the customers he already serves, and seasonal reminders that help people book before their tank becomes an emergency."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

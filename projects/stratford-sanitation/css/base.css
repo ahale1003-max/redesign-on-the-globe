@@ -1,0 +1,103 @@
+/* Tokens, fonts, reset and type. Colors were sampled from the logo and the truck. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-var.woff2") format("woff2");
+  font-weight: 400 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Courier Prime";
+  src: url("../fonts/courier-prime-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Courier Prime";
+  src: url("../fonts/courier-prime-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --ember: #f43a0c;        /* "Stratford" in the logo */
+  --ember-deep: #b92a05;   /* same hue, dark enough for small text on paper */
+  --ink: #111110;          /* "Sanitation, LLC" in the logo */
+  --cab: #123f2e;          /* the Peterbilt */
+  --cab-deep: #0b2b1f;
+  --paper: #f7f3ea;
+  --paper-2: #ece6d8;
+  --steel: #c8cbc9;        /* the tank */
+  --rule: #cfc8b7;
+  --muted: #55524a;
+  --white: #fff;
+
+  --font: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --mono: "Courier Prime", "Courier New", Courier, monospace;
+
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --measure: 62ch;
+  --page: 1280px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: clamp(1.0625rem, 0.3vw + 1rem, 1.1875rem);
+  line-height: 1.58;
+}
+
+img, svg { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3 { margin: 0; line-height: 1.04; font-stretch: 118%; font-weight: 800; letter-spacing: -0.012em; }
+h1 { font-size: clamp(2.75rem, 5.9vw, 5.3rem); font-stretch: 125%; line-height: 0.98; letter-spacing: -0.022em; }
+h2 { font-size: clamp(1.9rem, 4vw, 3.25rem); }
+h3 { font-size: clamp(1.25rem, 1.8vw, 1.6rem); font-stretch: 112%; line-height: 1.15; }
+
+p { margin: 0 0 1em; max-width: var(--measure); }
+ul, ol { padding-left: 1.2em; max-width: var(--measure); }
+li { margin-bottom: 0.45em; }
+
+a { color: var(--ember-deep); text-underline-offset: 0.14em; text-decoration-thickness: 2px; }
+a:hover { color: var(--ink); }
+
+:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
+
+.skip {
+  position: absolute; left: 0.5rem; top: -4rem; z-index: 50;
+  background: var(--ink); color: var(--white); padding: 0.6rem 1rem;
+}
+.skip:focus { top: 0.5rem; color: var(--white); }
+
+.wrap { width: 100%; max-width: var(--page); margin-inline: auto; padding-inline: var(--gutter); }
+
+.mono { font-family: var(--mono); letter-spacing: 0; }
+.ember { color: var(--ember); }
+
+/* small typed labels, like the fine print on a truck door */
+.tag {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ember-deep);
+  margin-bottom: 0.9rem;
+}
+
+.sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
