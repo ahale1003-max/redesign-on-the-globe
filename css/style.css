@@ -911,3 +911,5 @@ dl, dd { margin: 0; }
   .manifesto__text .w { opacity: 1; }
   .pin__dot::after { display: none; }
 }
+
+.cform__done-note { margin-top: 12px; color: var(--fog); opacity: .8; max-width: 52ch; }

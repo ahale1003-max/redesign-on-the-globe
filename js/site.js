@@ -121,7 +121,8 @@
             </form>
             <div class="cform__done" role="status" data-form-done hidden>
               <p class="label" style="color:var(--brick)">Got it</p>
-              <h3>Thanks — we'll be in touch within a day.</h3>
+              <h3 data-done-title>Thanks — we'll be in touch within a day.</h3>
+              <p class="cform__done-note" data-done-note hidden></p>
             </div>
           </div>
         </div>
@@ -204,21 +205,46 @@
       btn.disabled = true;
       const label = btn.innerHTML;
       btn.textContent = "Sending…";
+      // FormSubmit can be slow to answer even when the email goes out fine
+      const slow = setTimeout(() => { btn.textContent = "Still sending…"; }, 5000);
+      const ctrl = "AbortController" in window ? new AbortController() : null;
+      const giveUp = setTimeout(() => ctrl && ctrl.abort(), 30000);
+
+      const finish = (confirmed) => {
+        clearTimeout(slow); clearTimeout(giveUp);
+        form.hidden = true;
+        done.hidden = false;
+        if (!confirmed) {
+          // The message usually arrives anyway, so don't ask people to send it twice.
+          done.querySelector("[data-done-title]").textContent = "Thanks — your message is on its way.";
+          const note = done.querySelector("[data-done-note]");
+          note.textContent = "It took longer than usual to confirm. If you don't hear from us within a day, email us at " + CONTACT.email + ".";
+          note.hidden = false;
+        }
+      };
+
       fetch(FORM_AJAX, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
       })
-        .then((r) => (r.ok ? r.json() : Promise.reject(new Error("bad status"))))
-        .then((res) => {
-          if (String(res.success) !== "true") throw new Error("not accepted");
-          form.hidden = true;
-          done.hidden = false;
+        .then((r) => r.json().catch(() => ({})).then((res) => ({ ok: r.ok, res })))
+        .then(({ ok, res }) => {
+          if (ok && String(res.success) === "true") return finish(true);
+          if (res && res.message) console.warn("FormSubmit:", res.message);
+          finish(false);
         })
         .catch(() => {
-          btn.disabled = false;
-          btn.innerHTML = label;
-          fail("Something went wrong sending that. Please try again, or email us at " + CONTACT.email + ".");
+          if (navigator.onLine === false) {
+            // never left the device: safe to ask for a retry
+            clearTimeout(slow); clearTimeout(giveUp);
+            btn.disabled = false;
+            btn.innerHTML = label;
+            fail("You look to be offline. Check your connection and try again.");
+            return;
+          }
+          finish(false);
         });
     });
   }

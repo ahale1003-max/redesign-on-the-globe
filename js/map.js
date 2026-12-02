@@ -54,7 +54,11 @@
   const WORLD = "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json";
   const US = "https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-10m.json";
 
-  Promise.all([d3.json(WORLD), d3.json(US)])
+  // integrity: the browser refuses these files if their contents ever change
+  Promise.all([
+    d3.json(WORLD, { integrity: "sha384-yOCJ+8ShBm8UDqtAVtAvxTDDf4gXo5edxl/YG0FmVC5OTmqVLl7utuVGBDEeZWHf" }),
+    d3.json(US, { integrity: "sha384-s0hsN5kwP4LMWbFcTPSZT8Ev6nktHrbEYdPQngLCYA33Qhjk2wtqH5yIEu06AXMY" })
+  ])
     .then(([world, us]) => {
       land = topojson.feature(world, world.objects.land);
       countries = topojson.feature(world, world.objects.countries);
