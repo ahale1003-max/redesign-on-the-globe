@@ -115,7 +115,7 @@ const TRUCK = `<svg class="d-truck" viewBox="0 0 34 16" aria-hidden="true"><rect
 
 function describe(day) {
   const where = day.towns.length ? list(day.towns) : "";
-  if (day.status === "off") return "Tanner's off that day.";
+  if (day.status === "off") return "We're off that day.";
   if (day.status === "full") return `That day's full. The truck's around ${where}.`;
   if (day.status === "closed") return "Not a work day.";
   if (day.near) return `The truck's already working near you that day, around ${where}.`;
@@ -153,14 +153,14 @@ function drawPicked() {
   if (!day) return;
   $("pick-day").textContent = longDate(day.date);
   $("pick-where").textContent = describe(day);
-  $("pick-hours").textContent = `Tanner comes sometime from ${hours}, and calls a day or two before with a closer time.`;
+  $("pick-hours").textContent = `We'll come sometime from ${hours}, and call a day or two before with a closer time.`;
 
   const callOnly = job.needsCall || job.outOfRange;
   $("book-form").hidden = callOnly;
   $("book-call").hidden = !callOnly;
   $("book-call-why").textContent = job.outOfRange
-    ? "Your place is past the usual route, so call and Tanner will tell you what he can do."
-    : "You're not sure about some of it, so call to set this day. Tanner will go over the price with you too.";
+    ? "Your place is past the usual route, so call and we'll tell you what we can do."
+    : "You're not sure about some of it, so call to set this day. We'll go over the price with you too.";
   $("book-go").textContent = `Book ${shortDate(day.date)}`;
   if (!callOnly) startSpamCheck();
 }
@@ -174,11 +174,11 @@ async function refresh() {
   try {
     days = await loadDays();
     if (picked && !days.some((d) => d.date === picked && d.status === "open")) picked = null;
-    setMsg(job.spot ? "Days with the truck on them are days Tanner's already working near you." : "Put your address in at step 1 and the days Tanner's working near you will light up.");
+    setMsg(job.spot ? "Days with the truck on them are days we're already working near you." : "Put your address in at step 1 and the days we're working near you will light up.");
   } catch (err) {
     days = [];
     picked = null;
-    setMsg(`The schedule isn't loading right now. Call ${SITE.phone} and Tanner will set a day with you.`, true);
+    setMsg(`The schedule isn't loading right now. Call ${SITE.phone} and we'll set a day with you.`, true);
   }
   drawCalendar();
   drawPicked();
@@ -201,7 +201,7 @@ $("book-form").addEventListener("submit", async (e) => {
   const form = e.target;
   const err = $("book-err");
   err.textContent = "";
-  if (!job.spot) { err.textContent = "Put your address in at step 1 first, so Tanner knows where he's going."; return; }
+  if (!job.spot) { err.textContent = "Put your address in at step 1 first, so we know where we're going."; return; }
   if (!form.reportValidity()) return;
 
   const btn = $("book-go");
@@ -210,7 +210,7 @@ $("book-form").addEventListener("submit", async (e) => {
   try {
     const out = await sendBooking(form);
     $("done-day").textContent = longDate(out.date);
-    $("done-hours").textContent = `Tanner comes sometime from ${out.hours || hours}, and calls a day or two before with a closer time.`;
+    $("done-hours").textContent = `We'll come sometime from ${out.hours || hours}, and call a day or two before with a closer time.`;
     $("done-sample").hidden = !isSample;
     $("done-ics").href = icsLink(out.date, out.hours || hours);
     $("book-pick").hidden = true;
@@ -221,7 +221,7 @@ $("book-form").addEventListener("submit", async (e) => {
     days = await loadDays().catch(() => days);
     drawCalendar();
   } catch (error) {
-    err.textContent = error.friendly || `Booking didn't go through. Call ${SITE.phone} and Tanner will set it up.`;
+    err.textContent = error.friendly || `Booking didn't go through. Call ${SITE.phone} and we'll set it up.`;
     await refresh();
   } finally {
     btn.disabled = false;
@@ -238,7 +238,7 @@ function icsLink(date, window) {
     `UID:${date}-${Date.now()}@stratfordsanitation.com`, `DTSTAMP:${stamp}`,
     `DTSTART;VALUE=DATE:${date.replace(/-/g, "")}`, `DTEND;VALUE=DATE:${S.addDays(date, 1).replace(/-/g, "")}`,
     "SUMMARY:Tank pumping - Stratford Sanitation",
-    `DESCRIPTION:Tanner comes sometime from ${window} and calls ahead with a closer time. ${SITE.phone}`,
+    `DESCRIPTION:Stratford Sanitation comes sometime from ${window} and calls ahead with a closer time. ${SITE.phone}`,
     "END:VEVENT", "END:VCALENDAR",
   ].join("\r\n");
   return URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));

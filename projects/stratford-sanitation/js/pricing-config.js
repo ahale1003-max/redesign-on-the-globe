@@ -1,4 +1,4 @@
-// ALL PRICES BELOW ARE PLACEHOLDERS. Tanner hasn't set real ones yet.
+// Tank prices and travel are Tanner's real numbers (December 2026). The add-on prices are still placeholders.
 // Change the numbers here and the estimator updates. Nothing else holds a price.
 // When the numbers are real, set isSamplePricing to false and the
 // "sample prices" stamp comes off the ticket.
@@ -12,8 +12,8 @@ globalThis.PRICING = {
   rangePercent: 10,
 
   travel: {
-    freeMiles: 15,      // one-way road miles included in the price
-    perMile: 3.5,       // per one-way mile past that
+    freeMiles: 10,      // one-way road miles included in the price
+    perMile: 7,         // per one-way mile past that
     maxMiles: 30,       // past this (from the closest station) the estimator says to call
   },
 
@@ -26,20 +26,21 @@ globalThis.PRICING = {
   // One row per stop on the size slider, smallest first.
   // septic and holding are the pump-out price for that size.
   sizes: [
-    { gallons: 100,  septic: 215, holding: 175 },
-    { gallons: 200,  septic: 225, holding: 185 },
-    { gallons: 300,  septic: 240, holding: 195 },
-    { gallons: 400,  septic: 250, holding: 205 },
-    { gallons: 500,  septic: 265, holding: 220 },
-    { gallons: 1000, septic: 325, holding: 270 },
-    { gallons: 1500, septic: 390, holding: 325 },
-    { gallons: 2000, septic: 450, holding: 375 },
-    { gallons: 2500, septic: 515, holding: 430 },
-    { gallons: 3000, septic: 575, holding: 480 },
-    { gallons: 3500, septic: 640, holding: 535 },
-    { gallons: 4000, septic: 700, holding: 585 },
-    { gallons: 4500, septic: 765, holding: 640 },
-    { gallons: 5000, septic: 825, holding: 690 },
+    // Tanner's list starts at 500 gallons, so 100-400 use the 500 price until he says otherwise.
+    { gallons: 100,  septic: 310, holding: 130 },
+    { gallons: 200,  septic: 310, holding: 130 },
+    { gallons: 300,  septic: 310, holding: 130 },
+    { gallons: 400,  septic: 310, holding: 130 },
+    { gallons: 500,  septic: 310, holding: 130 },
+    { gallons: 1000, septic: 360, holding: 140 },
+    { gallons: 1500, septic: 360, holding: 150 }, // written as 360 on Tanner's sheet, same as 1,000. Confirm.
+    { gallons: 2000, septic: 410, holding: 160 },
+    { gallons: 2500, septic: 460, holding: 175 },
+    { gallons: 3000, septic: 510, holding: 185 },
+    { gallons: 3500, septic: 560, holding: 195 },
+    { gallons: 4000, septic: 610, holding: 205 },
+    { gallons: 4500, septic: 660, holding: 215 },
+    { gallons: 5000, septic: 710, holding: 225 },
   ],
 
   // group picks the heading it sits under on the page.
@@ -55,7 +56,7 @@ globalThis.PRICING = {
     { id: "trees",    group: "access", label: "Trees or branches need trimming", note: "The truck needs 13 ft of clearance overhead. Trim ahead of time and skip this", price: 100 },
     { id: "second",   group: "other",  label: "Second tank on the system", note: "Pumped the same trip", price: 125 },
     { id: "rush",     group: "other",  label: "Backed up now, need it today", note: "Same-day or after-hours", price: 150 },
-    { id: "unsure",   label: "Not sure about any of these", note: "Call Tanner for a quote and he'll go over them with you", price: 0 },
+    { id: "unsure",   label: "Not sure about any of these", note: "Call us for a quote and we'll go over them with you", price: 0 },
   ],
 };
 

@@ -149,7 +149,7 @@ window.OTG_DATA = {
             title: "Nobody wants to call just to ask the price.",
             body: [
               "With septic work, the first two questions are always the same: what will it cost, and will you come out to me? Most local companies make you call to find out, and plenty of people simply don't.",
-              "And Tanner's best selling point isn't a slogan. It's him: the guy who owns the truck and answers his own phone. So the site is written in his voice, with real photos of his truck on his route instead of stock pictures."
+              "And Tanner's best selling point isn't a slogan. It's the quality and reliability of his company's service. In his words: \"You call, we are there, and you don't have to worry about sloppy work. We're not known for the cheapest price because we don't do cheap work. We're reliable and have the best service we can possibly provide.\" So the site says it the way he does, with real photos of his truck on his route instead of stock pictures."
             ]
           },
           {
@@ -164,7 +164,7 @@ window.OTG_DATA = {
             label: "What we built",
             title: "Everything a new business needs to get found.",
             list: [
-              "A website written in Tanner's own voice, with real photos from his route",
+              "A website that sounds like the business, with real photos from Tanner's route",
               "A price estimator with a live drive map and a pump-ticket price",
               "Online booking built to drop jobs onto his Google Calendar",
               "Service and town pages built around what people search for",

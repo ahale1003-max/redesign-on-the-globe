@@ -69,7 +69,7 @@ function buildPickers() {
   range.addEventListener("input", () => step(+range.value));
   $("size-down").addEventListener("click", () => step(+range.value - 1));
   $("size-up").addEventListener("click", () => step(+range.value + 1));
-  $("size-unsure-note").textContent = "Shows the price from the smallest tank to the biggest. Call Tanner for a quote.";
+  $("size-unsure-note").textContent = "Shows the price from the smallest tank to the biggest. Call us for a quote.";
   $("size-unsure").addEventListener("change", (e) => { state.sizeUnsure = e.target.checked; render(); });
 
   const box = (a) => `
@@ -120,7 +120,7 @@ function render() {
   $("lines").innerHTML = rows.map(([label, price]) => `<tr><td>${label}</td><td>${price}</td></tr>`).join("")
     + `<tr><td>Travel<small>${travelNote}</small></td><td>${e.travel ? money(e.travel.cost) : "--"}</td></tr>`;
 
-  $("total").textContent = e.outOfRange ? "Call me" : `${money(e.low)} to ${money(e.high)}`;
+  $("total").textContent = e.outOfRange ? "Call us" : `${money(e.low)} to ${money(e.high)}`;
   $("total-label").textContent = e.needsCall ? "Rough guess" : e.travel ? "Estimate" : "Before travel";
   $("far-note").hidden = !e.outOfRange;
   $("call-note").hidden = !e.needsCall || e.outOfRange;
@@ -187,7 +187,7 @@ function renderRuler() {
 
 function updateMailLink(e) {
   const lines = [
-    "Hi Tanner, I used the estimator on your website.",
+    "Hello, I used the estimator on your website.",
     "",
     ...details(e),
     "",

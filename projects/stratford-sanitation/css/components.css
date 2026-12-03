@@ -259,29 +259,26 @@ input, select, textarea {
 .pn-pill { display: none; }
 
 @media (max-width: 899px) {
-  .page-nav { right: 3px; }
-  .pn-rail { padding: 8px 3px 8px 16px; cursor: pointer; }
-  .page-nav ol { gap: 9px; }
-  .page-nav a { height: 10px; }
-  .pn-track { right: 6px; top: 13px; bottom: 13px; }
-  .pn-dot { width: 8px; height: 8px; border-width: 1.5px; }
-  .page-nav a.on .pn-dot { transform: scale(1.6); }
-  .pn-label { display: none; }
-  /* The section name pops out beside the rail while scrolling, and opens the list when tapped. */
-  .pn-pill {
-    display: flex; align-items: center; gap: 0.45rem; position: absolute; right: calc(100% + 4px); top: 50%; transform: translate(8px, -50%);
-    font: 700 0.9rem/1 var(--font); white-space: nowrap; padding: 0.5rem 0.7rem; min-height: 36px;
-    background: var(--ink); color: var(--white); border: 0; cursor: pointer;
-    opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+  /* Phones: a slim tab tucked into the right-hand margin, so it never sits over text or buttons.
+     No pop-out label; tap the tab to open the full list. */
+  .page-nav { right: 0; opacity: 0.6; transition: opacity 0.25s ease; }
+  .page-nav.moving, .page-nav.open { opacity: 1; }
+  .pn-rail {
+    padding: 8px 4px; cursor: pointer;
+    background: rgba(255, 255, 255, 0.92); border: 1.5px solid var(--ink); border-right: 0; border-radius: 10px 0 0 10px;
+    box-shadow: -2px 2px 0 rgba(0, 0, 0, 0.12);
   }
-  .pn-count { font-family: var(--mono); color: #ffb39e; }
-  .pn-pill svg { width: 11px; height: 8px; fill: none; stroke: currentColor; stroke-width: 2; }
-  .page-nav.moving .pn-pill { opacity: 1; pointer-events: auto; transform: translate(0, -50%); }
+  .page-nav ol { gap: 9px; }
+  .page-nav a { height: 8px; }
+  .pn-track { right: 7px; top: 12px; bottom: 12px; width: 1.5px; }
+  .pn-dot { width: 8px; height: 8px; border-width: 1.5px; }
+  .page-nav a.on .pn-dot { transform: scale(1.35); box-shadow: none; }
+  .pn-label { display: none; }
+  .pn-pill { display: none; }
 
   /* Tapped open: a card listing every section. */
   .page-nav.open { top: auto; bottom: 4.2rem; right: 10px; transform: none; background: var(--white); border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); }
-  .page-nav.open .pn-pill { display: none; }
-  .page-nav.open .pn-rail { padding: 0.4rem 0; cursor: default; }
+  .page-nav.open .pn-rail { padding: 0.4rem 0; cursor: default; background: none; border: 0; border-radius: 0; box-shadow: none; }
   .page-nav.open .pn-track { display: none; }
   .page-nav.open ol { gap: 0; }
   .page-nav.open a { height: auto; min-height: 44px; justify-content: flex-start; gap: 0.75rem; padding: 0 1.1rem 0 0.9rem; }
@@ -293,3 +290,7 @@ input, select, textarea {
 }
 @media (min-width: 721px) and (max-width: 899px) { .page-nav.open { bottom: 1rem; } }
 @media print { .page-nav { display: none; } }
+
+/* Home hero: "Book online" is the big button, the phone number sits smaller beside it. */
+.btn-big { font-size: clamp(1.25rem, 1.6vw, 1.45rem); padding: 1.05rem 2rem; min-height: 58px; }
+.btn-small { font-size: 0.98rem; padding: 0.6rem 1rem; min-height: 44px; border-width: 2px; }
