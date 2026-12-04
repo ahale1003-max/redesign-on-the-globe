@@ -1,9 +1,8 @@
-// Tank prices and travel are Tanner's real numbers (December 2026). The add-on prices are still placeholders.
-// Change the numbers here and the estimator updates. Nothing else holds a price.
-// When the numbers are real, set isSamplePricing to false and the
-// "sample prices" stamp comes off the ticket.
+// Tanner's real prices (December 2026). Change the numbers here and the estimator updates.
+// Nothing else holds a price.
 globalThis.PRICING = {
-  isSamplePricing: true,
+  // Leave false now that the prices are Tanner's. true puts a "sample prices" stamp on the ticket.
+  isSamplePricing: false,
 
   // Shown as a low-to-high range, this far either side of the total.
   // When someone ticks a "not sure" box, the range instead runs from the cheapest
@@ -13,7 +12,7 @@ globalThis.PRICING = {
 
   travel: {
     freeMiles: 10,      // one-way road miles included in the price
-    perMile: 7,         // per one-way mile past that
+    perMile: 1,         // dollars per one-way mile past that (15 miles = $5 extra)
     maxMiles: 30,       // past this (from the closest station) the estimator says to call
   },
 
@@ -23,17 +22,16 @@ globalThis.PRICING = {
     { id: "holding", label: "Holding tank", note: "No drain field. Holds it all until it's pumped" },
   ],
 
+  // Tanks smaller than this are priced on the phone.
+  callBelowGallons: 500,
+
   // One row per stop on the size slider, smallest first.
   // septic and holding are the pump-out price for that size.
+  // 1,000 and 1,500 septic are both $360 on purpose, to be competitive.
   sizes: [
-    // Tanner's list starts at 500 gallons, so 100-400 use the 500 price until he says otherwise.
-    { gallons: 100,  septic: 310, holding: 130 },
-    { gallons: 200,  septic: 310, holding: 130 },
-    { gallons: 300,  septic: 310, holding: 130 },
-    { gallons: 400,  septic: 310, holding: 130 },
     { gallons: 500,  septic: 310, holding: 130 },
     { gallons: 1000, septic: 360, holding: 140 },
-    { gallons: 1500, septic: 360, holding: 150 }, // written as 360 on Tanner's sheet, same as 1,000. Confirm.
+    { gallons: 1500, septic: 360, holding: 150 },
     { gallons: 2000, septic: 410, holding: 160 },
     { gallons: 2500, septic: 460, holding: 175 },
     { gallons: 3000, septic: 510, holding: 185 },
@@ -43,21 +41,21 @@ globalThis.PRICING = {
     { gallons: 5000, septic: 710, holding: 225 },
   ],
 
-  // group picks the heading it sits under on the page.
-  // warn: things usually found only once the lid's off. Unless ticked, the
-  // ticket warns that they could raise the price. It finishes "... about $75".
+  // The only extra charges. group picks the heading it sits under on the page.
+  // price: null means Tanner prices it on the phone (short is how the ticket names it then). minimum: true shows "and up".
+  // tanks: only offered for those tank types. oneOf: ticking one unticks the others in the same set.
   // "unsure" has no price; ticking it takes away the email button so they call.
   addons: [
-    { id: "crust",    group: "tank",   label: "Hard crust layer in the tank", note: "You've seen it, or the last pumper told you", price: 125, warn: "a hard crust layer adds" },
-    { id: "overfull", group: "tank",   label: "Tank is overfull", note: "Hasn't been pumped in a long time and has been filling up", price: 100 },
-    { id: "objects",  group: "tank",   label: "Wipes or other things flushed", note: "Wipes, condoms, feminine products and the like", price: 75, warn: "wipes or other flushed items add" },
-    { id: "dig",      group: "access", label: "Lid has to be dug up", note: "Buried and no riser", price: 75 },
-    { id: "snow",     group: "access", label: "Snow has to be cleared to the tank", note: "Clear a path for the truck ahead of time and skip this", price: 75 },
-    { id: "trees",    group: "access", label: "Trees or branches need trimming", note: "The truck needs 13 ft of clearance overhead. Trim ahead of time and skip this", price: 100 },
-    { id: "second",   group: "other",  label: "Second tank on the system", note: "Pumped the same trip", price: 125 },
-    { id: "rush",     group: "other",  label: "Backed up now, need it today", note: "Same-day or after-hours", price: 150 },
-    { id: "unsure",   label: "Not sure about any of these", note: "Call us for a quote and we'll go over them with you", price: 0 },
+    { id: "late6",  group: "tank",   tanks: ["holding"], oneOf: "late", label: "Not pumped in 6 months or more", note: "Holding tanks that have sat this long can take extra work", price: 100 },
+    { id: "late12", group: "tank",   tanks: ["holding"], oneOf: "late", label: "Not pumped in a year or more", note: "The 6-month charge plus another $100", price: 200 },
+    { id: "dig",    group: "access", label: "Cover has to be dug up", short: "digging up the cover", note: "Buried and no riser. We'll price it when you call", price: null },
+    { id: "snow",   group: "access", label: "Snow has to be plowed to the tank", note: "$120 minimum. Plow a path ahead of time and skip this", price: 120, minimum: true },
+    { id: "trees",  group: "access", label: "Trees or branches need trimming", short: "tree trimming", note: "The truck needs 13 ft of clearance overhead. We'll price it when you call, or trim ahead of time and skip this", price: null },
+    { id: "unsure", label: "Not sure about any of these", note: "Call us for a quote and we'll go over them with you", price: 0 },
   ],
+
+  // Always shown on the ticket: no set price, because it depends on what's found.
+  flushedNote: "Wipes, toys or anything else flushed that shouldn't be is an extra charge, depending on what we find.",
 };
 
 // Where Tanner unloads. Travel is charged on the road miles from whichever

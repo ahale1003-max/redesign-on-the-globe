@@ -14,34 +14,49 @@ function crowMiles(a, b) {
 
 const toFive = (n) => Math.round(n / 5) * 5;
 
+// Travel is charged to the dollar: 15 miles with 10 free at $1 a mile is $5.
 function travelCharge(miles, travel) {
   if (miles == null) return null;
   const billable = Math.max(0, miles - travel.freeMiles);
-  return { billable, cost: toFive(billable * travel.perMile) };
+  return { billable, cost: Math.round(billable * travel.perMile) };
 }
 
-const sum = (list) => list.reduce((n, a) => n + a.price, 0);
+// Unpriced extras (price: null) are quoted on the phone, so they add nothing here.
+const sum = (list) => list.reduce((n, a) => n + (a.price || 0), 0);
 
-function estimate({ miles, tankType, gallons, sizeUnsure = false, addonIds = [] }, pricing) {
+// The extras offered for a tank type.
+function addonsFor(tankType, pricing) {
+  return pricing.addons.filter((a) => !a.tanks || a.tanks.includes(tankType));
+}
+
+function estimate({ miles, tankType, gallons, sizeUnsure = false, tooSmall = false, addonIds = [] }, pricing) {
   const type = pricing.tankTypes.find((t) => t.id === tankType) || pricing.tankTypes[0];
-  const size = sizeUnsure ? null : pricing.sizes.find((s) => s.gallons === gallons) || pricing.sizes[0];
+  const size = sizeUnsure || tooSmall ? null : pricing.sizes.find((s) => s.gallons === gallons) || pricing.sizes[0];
   const tankPrices = pricing.sizes.map((s) => s[type.id]);
   // Not sure of the size: anywhere from the smallest tank to the biggest.
   const tank = size
     ? { min: size[type.id], max: size[type.id] }
     : { min: Math.min(...tankPrices), max: Math.max(...tankPrices) };
+  const offered = addonsFor(type.id, pricing);
   const extrasUnsure = addonIds.includes("unsure");
-  const addons = pricing.addons.filter((a) => addonIds.includes(a.id));
-  // Not sure of the extras: anywhere from none of them to all of them.
+  const addons = offered.filter((a) => addonIds.includes(a.id));
+  // Not sure of the extras: anywhere from none of them to all of them
+  // (only one of a oneOf set can apply, so the dearest of each set counts).
+  const most = Object.values(offered.reduce((best, a) => {
+    const key = a.oneOf || a.id;
+    if (!best[key] || (a.price || 0) > (best[key].price || 0)) best[key] = a;
+    return best;
+  }, {}));
   const extras = extrasUnsure
-    ? { min: 0, max: sum(pricing.addons) }
+    ? { min: 0, max: sum(most) }
     : { min: sum(addons), max: sum(addons) };
+  const quoted = addons.filter((a) => a.price == null);
   const travel = travelCharge(miles, pricing.travel);
   const outOfRange = miles != null && miles > pricing.travel.maxMiles;
   const drive = travel ? travel.cost : 0;
 
-  // Not sure about something means a phone call, not an emailed estimate.
-  const needsCall = sizeUnsure || extrasUnsure;
+  // Not sure about something, or a tank too small for the price list, means a phone call.
+  const needsCall = sizeUnsure || extrasUnsure || tooSmall;
   const spread = pricing.rangePercent / 100;
   const total = tank.min + extras.min + drive;
   // A sure answer gets a range either side of its price. Not sure runs from
@@ -49,25 +64,19 @@ function estimate({ miles, tankType, gallons, sizeUnsure = false, addonIds = [] 
   const low = needsCall ? toFive(total) : toFive(total * (1 - spread));
   const high = needsCall ? toFive(tank.max + extras.max + drive) : toFive(total * (1 + spread));
 
-  // Some extras usually can't be known until the lid's off, so show what they'd do to the price.
-  // Not sure of the extras already counts them in the top price.
-  const surprises = extrasUnsure ? [] : pricing.addons.filter((a) => a.warn && !addons.includes(a));
-  const surpriseCost = sum(surprises);
-  const riskHigh = needsCall ? high + surpriseCost : toFive((total + surpriseCost) * (1 + spread));
-  const risk = surprises.length ? { items: surprises, price: surpriseCost, high: riskHigh } : null;
-
   return {
     type,
     size,
     sizeUnsure,
+    tooSmall,
     tank,
     extrasUnsure,
     extras,
     addons,
+    quoted,
     travel,
     outOfRange,
     needsCall,
-    risk,
     total,
     low,
     high,
@@ -76,5 +85,5 @@ function estimate({ miles, tankType, gallons, sizeUnsure = false, addonIds = [] 
 
 const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
 
-globalThis.EstimatorCore = { ROAD_FACTOR, crowMiles, travelCharge, estimate, money };
+globalThis.EstimatorCore = { ROAD_FACTOR, crowMiles, travelCharge, addonsFor, estimate, money };
 })();

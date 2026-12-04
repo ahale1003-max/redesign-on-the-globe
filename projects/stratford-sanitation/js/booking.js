@@ -8,7 +8,7 @@ const step = $("book-step");
 if (!endpoint || !step) return;
 
 const isSample = endpoint === "sample";
-const job = { address: "", spot: null, needsCall: false, outOfRange: false, details: [] };
+const job = { address: "", spot: null, needsCall: false, outOfRange: false, details: [], notes: "" };
 let days = [];
 let picked = null;
 let lastSpotKey = "";
@@ -80,7 +80,7 @@ async function sendBooking(form) {
     name: form.name.value,
     phone: form.phone.value,
     email: form.email.value,
-    notes: form.notes.value,
+    notes: job.notes,
     website: form.website.value,
     address: job.address,
     lat: job.spot.lat,

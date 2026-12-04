@@ -1,7 +1,7 @@
 // Estimator page: address lookup, route on the map, mile ruler, tank picker, ticket.
 (() => {
 const { SITE, PRICING, SHOP, STATIONS } = globalThis;
-const { estimate, crowMiles, money, ROAD_FACTOR } = globalThis.EstimatorCore;
+const { estimate, addonsFor, crowMiles, money, ROAD_FACTOR } = globalThis.EstimatorCore;
 // The site root, worked out from where this file sits (js/estimator.js).
 const ROOT = new URL("../", document.currentScript.src);
 
@@ -17,7 +17,9 @@ const state = {
   tankType: "septic",
   gallons: 1000,
   sizeUnsure: false,
+  tooSmall: false,
   addonIds: [],
+  notes: "",
 };
 
 /* ---------- pickers ---------- */
@@ -43,7 +45,7 @@ function tankArt(gallons, type, fill = "#f43a0c") {
 
 const GROUPS = [["tank", "In the tank"], ["access", "Getting to it"], ["other", "Anything else"]];
 // Sizes that get a number under the slider. The rest get a tick.
-const LABELED = [100, 500, 2500, 5000];
+const LABELED = [500, 2500, 5000];
 
 function buildPickers() {
   $("types").insertAdjacentHTML("beforeend", PRICING.tankTypes.map((t) => `
@@ -51,7 +53,7 @@ function buildPickers() {
       <input type="radio" name="tank-type" value="${t.id}" ${t.id === state.tankType ? "checked" : ""}>
       <span class="type-card">${tankArt(1000, t.id)}<span><b>${t.label}</b><small>${t.note}</small></span></span>
     </label>`).join(""));
-  $("types").addEventListener("change", (e) => { state.tankType = e.target.value; render(); });
+  $("types").addEventListener("change", (e) => { state.tankType = e.target.value; syncAddons(); render(); });
 
   const range = $("size-range");
   const last = PRICING.sizes.length - 1;
@@ -70,10 +72,22 @@ function buildPickers() {
   $("size-down").addEventListener("click", () => step(+range.value - 1));
   $("size-up").addEventListener("click", () => step(+range.value + 1));
   $("size-unsure-note").textContent = "Shows the price from the smallest tank to the biggest. Call us for a quote.";
-  $("size-unsure").addEventListener("change", (e) => { state.sizeUnsure = e.target.checked; render(); });
+  $("size-small-note").textContent = `Tanks under ${PRICING.callBelowGallons.toLocaleString("en-US")} gallons are priced on the phone.`;
+  // "Not sure" and "smaller" can't both be true, so the newest answer wins.
+  $("size-unsure").addEventListener("change", (e) => {
+    state.sizeUnsure = e.target.checked;
+    if (state.sizeUnsure) { state.tooSmall = false; $("size-small").checked = false; }
+    render();
+  });
+  $("size-small").addEventListener("change", (e) => {
+    state.tooSmall = e.target.checked;
+    if (state.tooSmall) { state.sizeUnsure = false; $("size-unsure").checked = false; }
+    render();
+  });
+  $("job-notes").addEventListener("input", (e) => { state.notes = e.target.value.trim(); render(); });
 
   const box = (a) => `
-    <label class="add">
+    <label class="add" data-id="${a.id}">
       <input type="checkbox" name="addon" value="${a.id}">
       <span>${a.label}<small>${a.note}</small></span>
     </label>`;
@@ -84,15 +98,43 @@ function buildPickers() {
 
   $("addons").addEventListener("change", (e) => {
     const boxes = [...document.querySelectorAll('input[name="addon"]')];
-    // "Not sure" and a specific extra can't both be true, so the newest answer wins.
+    // "Not sure" and a specific extra can't both be true, and only one of a oneOf set
+    // (like 6 months / a year) applies, so the newest answer wins.
     if (e.target.checked) {
-      const pickedUnsure = e.target.value === "unsure";
-      boxes.filter((b) => (b.value === "unsure") !== pickedUnsure).forEach((b) => { b.checked = false; });
+      const picked = PRICING.addons.find((a) => a.id === e.target.value);
+      const pickedUnsure = picked.id === "unsure";
+      boxes.forEach((b) => {
+        if (b === e.target) return;
+        const other = PRICING.addons.find((a) => a.id === b.value);
+        if ((other.id === "unsure") !== pickedUnsure || (picked.oneOf && other.oneOf === picked.oneOf)) b.checked = false;
+      });
     }
-    state.addonIds = boxes.filter((b) => b.checked).map((b) => b.value);
+    syncAddons();
     render();
   });
+  syncAddons();
 }
+
+// Shows only the extras that apply to the picked tank type, and unticks the rest.
+function syncAddons() {
+  const offered = addonsFor(state.tankType, PRICING).map((a) => a.id);
+  document.querySelectorAll("#addons .add").forEach((label) => {
+    const on = offered.includes(label.dataset.id);
+    label.hidden = !on;
+    if (!on) label.querySelector("input").checked = false;
+  });
+  // Hide a group heading when nothing under it applies.
+  document.querySelectorAll("#addons .add-group").forEach((h) => {
+    const items = [];
+    for (let el = h.nextElementSibling; el && !el.classList.contains("add-group"); el = el.nextElementSibling) items.push(el);
+    h.hidden = items.every((el) => el.hidden || !el.classList.contains("add"));
+  });
+  state.addonIds = [...document.querySelectorAll('input[name="addon"]')].filter((b) => b.checked).map((b) => b.value);
+}
+
+const addonPrice = (a, e) => a.id === "unsure" ? `up to ${money(e.extras.max)}`
+  : a.price == null ? "We'll quote"
+  : money(a.price) + (a.minimum ? "+" : "");
 
 /* ---------- ticket and ruler ---------- */
 
@@ -105,35 +147,35 @@ function render() {
   $("ticket-to").textContent = state.address ? `To: ${state.address}` : "To: enter your address";
 
   const kind = e.type.label.toLowerCase();
-  const rows = [e.sizeUnsure
+  const rows = [e.tooSmall
+    ? [`Pump ${kind}, under ${gal(PRICING.callBelowGallons)}`, "Call"]
+    : e.sizeUnsure
     ? [`Pump ${kind}, size unknown`, `${money(e.tank.min)} to ${money(e.tank.max)}`]
     : [`Pump ${gal(e.size.gallons)} ${kind}`, money(e.tank.min)]];
-  e.addons.forEach((a) => rows.push([a.label, a.id === "unsure" ? `up to ${money(e.extras.max)}` : money(a.price)]));
+  e.addons.forEach((a) => rows.push([a.label, addonPrice(a, e)]));
 
   let travelNote = `First ${t.freeMiles} miles are included`;
   if (e.travel) {
     const approx = state.isRoughDistance ? "about " : "";
     travelNote = `${approx}${state.miles.toFixed(1)} mi one way from the ${state.station.name} station` + (e.travel.billable > 0
-      ? `, ${e.travel.billable.toFixed(1)} past the free ${t.freeMiles} at $${t.perMile.toFixed(2)}`
+      ? `, ${e.travel.billable.toFixed(1)} past the free ${t.freeMiles} at ${money(t.perMile)} a mile`
       : `, inside the free ${t.freeMiles}`);
   }
   $("lines").innerHTML = rows.map(([label, price]) => `<tr><td>${label}</td><td>${price}</td></tr>`).join("")
     + `<tr><td>Travel<small>${travelNote}</small></td><td>${e.travel ? money(e.travel.cost) : "--"}</td></tr>`;
 
-  $("total").textContent = e.outOfRange ? "Call us" : `${money(e.low)} to ${money(e.high)}`;
-  $("total-label").textContent = e.needsCall ? "Rough guess" : e.travel ? "Estimate" : "Before travel";
+  const callOnly = e.outOfRange || e.tooSmall;
+  $("total").textContent = callOnly ? "Call us" : `${money(e.low)} to ${money(e.high)}`;
+  $("total-label").textContent = e.tooSmall ? "Price" : e.needsCall ? "Rough guess" : e.travel ? "Estimate" : "Before travel";
   $("far-note").hidden = !e.outOfRange;
   $("call-note").hidden = !e.needsCall || e.outOfRange;
+  $("call-why").textContent = e.tooSmall
+    ? `Tanks under ${gal(PRICING.callBelowGallons)} are priced on the phone.`
+    : "You're not sure about some of it, so this runs from the least it could cost to the most. We'll work out the real price with you on the phone.";
   $("send-est").hidden = e.needsCall;
-
-  const showRisk = e.risk && !e.outOfRange;
-  $("risk-note").hidden = !showRisk;
-  if (showRisk) {
-    const what = e.risk.items.map((a) => `${a.warn} about ${money(a.price)}`).join(", and ");
-    $("risk-what").textContent = what[0].toUpperCase() + what.slice(1) + ".";
-    $("risk-tail").textContent = "You often can't tell until the lid's off, so plan on up to";
-    $("risk-high").textContent = money(e.risk.high) + (e.travel ? "" : " plus travel");
-  }
+  $("quoted-note").hidden = !e.quoted.length || callOnly;
+  if (e.quoted.length) $("quoted-note").textContent = `Plus ${e.quoted.map((a) => a.short || a.label.toLowerCase()).join(" and ")}, which we'll price when we talk.`;
+  $("flushed-text").textContent = PRICING.flushedNote;
 
   renderRuler();
   updateMailLink(e);
@@ -142,9 +184,11 @@ function render() {
   document.dispatchEvent(new CustomEvent("estimate", { detail: {
     address: state.address,
     spot: state.dest,
-    needsCall: e.needsCall,
+    needsCall: e.needsCall || e.tooSmall,
+    notes: state.notes,
     outOfRange: e.outOfRange,
-    details: details(e),
+    // The booking server adds the notes itself, so they're not repeated here.
+    details: details(e).filter((line) => !line.startsWith("Notes:")),
   } }));
 }
 
@@ -153,23 +197,23 @@ function details(e) {
   return [
     `Address: ${state.address || "(not entered)"}`,
     `Distance: ${state.miles == null ? "unknown" : `${state.miles.toFixed(1)} miles from the ${state.station.name} station`}`,
-    `Tank: ${e.sizeUnsure ? "size unknown" : gal(e.size.gallons)}, ${e.type.label.toLowerCase()}`,
-    `Extras: ${e.addons.map((a) => a.label).join(", ") || "none"}`,
-    `Estimate shown: ${e.outOfRange ? "outside the usual range" : `${money(e.low)} to ${money(e.high)}`}`,
-    ...(e.risk && !e.outOfRange ? [`If more turns up once the lid's off: up to ${money(e.risk.high)}`] : []),
+    `Tank: ${e.tooSmall ? `under ${gal(PRICING.callBelowGallons)}` : e.sizeUnsure ? "size unknown" : gal(e.size.gallons)}, ${e.type.label.toLowerCase()}`,
+    `Extras: ${e.addons.map((a) => a.label + (a.price == null ? " (to be quoted)" : "")).join(", ") || "none"}`,
+    `Estimate shown: ${e.outOfRange ? "outside the usual range" : e.tooSmall ? "call for a price" : `${money(e.low)} to ${money(e.high)}`}`,
+    `Notes: ${state.notes || "none"}`,
   ];
 }
 
 function renderSize() {
   const range = $("size-range");
-  const off = state.sizeUnsure;
+  const off = state.sizeUnsure || state.tooSmall;
   range.style.setProperty("--fill", `${(range.value / range.max) * 100}%`);
   range.setAttribute("aria-valuetext", gal(state.gallons));
   [range, $("size-down"), $("size-up")].forEach((el) => { el.disabled = off; });
   $("size").classList.toggle("off", off);
-  $("size-read").textContent = off ? "Not sure" : gal(state.gallons);
+  $("size-read").textContent = state.tooSmall ? `Under ${gal(PRICING.callBelowGallons)}` : off ? "Not sure" : gal(state.gallons);
   $("size-art").innerHTML = off
-    ? tankArt(1000, state.tankType, "#c8cbc9")
+    ? tankArt(state.tooSmall ? 300 : 1000, state.tankType, "#c8cbc9")
     : tankArt(state.gallons, state.tankType);
 }
 
