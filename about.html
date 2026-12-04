@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
   <!-- Vercel Web Analytics: cookie-free visit counts -->
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -33,7 +33,7 @@
   <header data-nav></header>
 
   <main id="main">
-    <section class="page-hero" data-theme="dark">
+    <section class="page-hero" data-theme="dark" data-rail="Who we are">
       <div class="wrap">
         <p class="page-hero__label label">About us</p>
         <div class="page-hero__row">
@@ -46,14 +46,14 @@
       </div>
     </section>
 
-    <section class="manifesto" data-theme="light">
+    <section class="manifesto" data-theme="light" data-rail="What we're about">
       <div class="wrap">
         <p class="section-head__label label">What we're about</p>
         <p class="manifesto__text" data-light-words>We're new, and we'll be the first to say it. What we bring is honesty, energy and a real obsession with the craft. We won't overpromise. We'll show up, do the work ourselves, and make your business something people can find — and something you're proud to point them to.</p>
       </div>
     </section>
 
-    <section class="team" data-theme="light">
+    <section class="team" data-theme="light" data-rail="The team">
       <div class="wrap">
         <div class="section-head">
           <div>
@@ -86,7 +86,7 @@
       </div>
     </section>
 
-    <section class="values" data-theme="dark">
+    <section class="values" data-theme="dark" data-rail="How we work">
       <div class="wrap">
         <p class="section-head__label label" style="color:var(--muted-dark)">How we work</p>
         <h2 class="section-head__title">Three rules we don't break.</h2>
@@ -102,7 +102,7 @@
   <footer data-footer></footer>
 
   <script src="data/projects.js?v=2"></script>
-  <script src="js/site.js?v=6"></script>
+  <script src="js/site.js?v=7"></script>
   <script>
   // Manifesto: words light up as you scroll through it
   (function () {
@@ -124,5 +124,6 @@
     update();
   })();
   </script>
+  <script src="js/rail.js?v=1"></script>
 </body>
 </html>

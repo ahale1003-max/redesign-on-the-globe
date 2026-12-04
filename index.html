@@ -118,7 +118,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
   <!-- Vercel Web Analytics: cookie-free visit counts -->
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -128,7 +128,7 @@
 
   <main id="main">
     <!-- ============ HERO / MAP ============ -->
-    <section class="hero" data-theme="dark" aria-label="Where we've worked">
+    <section class="hero" data-theme="dark" aria-label="Where we've worked" data-rail="The globe">
       <div class="hero__map is-grabbable" data-map>
         <canvas aria-hidden="true"></canvas>
       </div>
@@ -175,7 +175,7 @@
     </section>
 
     <!-- ============ SERVICES ============ -->
-    <section class="services" id="services" data-theme="light">
+    <section class="services" id="services" data-theme="light" data-rail="What we do">
       <div class="wrap">
         <div class="section-head">
           <div>
@@ -190,7 +190,7 @@
 
         <div class="stack" data-stack>
           <!-- 01 WEBSITES -->
-          <article class="svc" id="svc-websites" style="--i:0">
+          <article class="svc" data-rail-sub="Websites" id="svc-websites" style="--i:0">
             <header class="svc__head"><span class="svc__num label">01</span><h3 class="svc__word">websites</h3><span class="svc__tag label">Design · Build · Launch</span></header>
             <div class="svc__body">
               <div>
@@ -219,7 +219,7 @@
           </article>
 
           <!-- 02 ADVERTISING -->
-          <article class="svc" id="svc-advertising" style="--i:1">
+          <article class="svc" data-rail-sub="Advertising" id="svc-advertising" style="--i:1">
             <header class="svc__head"><span class="svc__num label">02</span><h3 class="svc__word">advertising</h3><span class="svc__tag label">Google · Meta · Local</span></header>
             <div class="svc__body">
               <div>
@@ -273,7 +273,7 @@
           </article>
 
           <!-- 03 SOCIAL MEDIA -->
-          <article class="svc" id="svc-social" style="--i:2">
+          <article class="svc" data-rail-sub="Social media" id="svc-social" style="--i:2">
             <header class="svc__head"><span class="svc__num label">03</span><h3 class="svc__word">social media</h3><span class="svc__tag label">Plan · Shoot · Post</span></header>
             <div class="svc__body">
               <div>
@@ -299,7 +299,7 @@
           </article>
 
           <!-- 04 DIGITAL STRATEGY -->
-          <article class="svc svc--dark" id="svc-strategy" style="--i:3">
+          <article class="svc svc--dark" data-rail-sub="Digital strategy" id="svc-strategy" style="--i:3">
             <header class="svc__head"><span class="svc__num label">04</span><h3 class="svc__word">digital strategy</h3><span class="svc__tag label">Audit · Plan · Measure</span></header>
             <div class="svc__body">
               <div>
@@ -348,7 +348,7 @@
     </section>
 
     <!-- ============ WORK / PROJECT BROWSER ============ -->
-    <section class="work" id="work" data-theme="dark">
+    <section class="work" id="work" data-theme="dark" data-rail="Our work" data-rail-projects>
       <div class="wrap">
         <h2 class="work__mast"><span class="reveal">Our work</span></h2>
         <div class="browser-grid">
@@ -382,10 +382,11 @@
   <footer data-footer></footer>
 
   <script src="data/projects.js?v=2"></script>
-  <script src="js/site.js?v=6"></script>
+  <script src="js/site.js?v=7"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" crossorigin="anonymous"></script>
   <script src="js/map.js?v=2"></script>
   <script src="js/home.js?v=3"></script>
+  <script src="js/rail.js?v=1"></script>
 </body>
 </html>

@@ -913,3 +913,144 @@ dl, dd { margin: 0; }
 }
 
 .cform__done-note { margin-top: 12px; color: var(--fog); opacity: .8; max-width: 52ch; }
+
+/* ==========================================================================
+   THE ROUTE — on-page navigator (js/rail.js)
+   ========================================================================== */
+/* --- computer rail --- */
+.rail {
+  --rail-ink: var(--fog); --rail-dim: rgba(234,236,238,.38); --rail-bg: rgba(30,35,41,.9);
+  position: fixed; z-index: 45; right: 8px; top: 50%;
+  transform: translate(8px, -50%); opacity: 0; pointer-events: none;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 14px;
+  transition: opacity .4s ease, transform .4s ease;
+  color: var(--rail-ink);
+}
+.rail.is-shown { opacity: 1; transform: translate(0, -50%); pointer-events: auto; }
+.rail.on-light { --rail-ink: var(--slate); --rail-dim: rgba(47,54,64,.35); --rail-bg: rgba(245,245,243,.94); }
+.rail__head { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 40px; }
+.rail__globe { width: 38px; height: 38px; }
+.rail__globe svg, .rail-fab__globe svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.g-edge { fill: none; stroke: currentColor; stroke-opacity: .28; stroke-width: 1; }
+.g-dot { fill: currentColor; }
+.g-home { fill: var(--brick); }
+.rail__count { font-size: 10px; letter-spacing: .08em; color: var(--rail-dim); }
+.rail__count b { color: var(--rail-ink); font-weight: 500; }
+
+.rail__route { position: relative; width: 40px; padding: 6px 0; }
+.rail__line {
+  position: absolute; left: 50%; top: 13px; bottom: 13px; width: 0;
+  border-left: 1.5px dashed var(--rail-dim); transform: translateX(-50%);
+}
+.rail__flown {
+  position: absolute; left: -1.5px; top: 0; width: 1.5px; height: 100%;
+  background: var(--brick); transform-origin: 50% 0; transform: scaleY(0);
+}
+.rail__pin {
+  position: absolute; left: 50%; z-index: 2; pointer-events: none;
+  width: 14px; height: 14px; margin: -9px 0 0 -7px;
+  top: calc(13px + var(--p, 0) * (100% - 26px));
+  background: var(--brick); border-radius: 50% 50% 50% 0; transform: rotate(-45deg) translate(2px, -2px);
+  box-shadow: 0 0 0 3px var(--rail-bg), 0 4px 10px rgba(0,0,0,.25);
+  transition: top .25s linear;
+}
+.rail__route { --gap: 46px; }
+.rail__pin::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--rail-bg); }
+.rail__stops { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--gap); }
+.rail__stop {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 14px; background: none; border: 0; padding: 0; cursor: pointer; color: inherit;
+}
+.rail__dot {
+  width: 9px; height: 9px; border-radius: 50%; background: var(--rail-bg);
+  border: 1.5px solid var(--rail-dim); position: relative; z-index: 1;
+  transition: transform .25s ease, border-color .25s ease, background .25s ease;
+}
+.rail__stop.is-past .rail__dot { border-color: var(--brick); background: var(--brick); }
+.rail__stop.is-current .rail__dot { border-color: var(--brick); transform: scale(1.25); }
+.rail__label {
+  position: absolute; right: 38px; top: 50%; transform: translate(6px, -50%);
+  white-space: nowrap; padding: 6px 10px; border-radius: 999px;
+  background: var(--rail-bg); color: var(--rail-ink);
+  font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+  opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+  box-shadow: 0 6px 18px rgba(0,0,0,.12);
+}
+.rail__num { color: var(--brick); margin-right: 8px; }
+.rail:hover .rail__label, .rail__stop:focus-visible .rail__label { opacity: 1; transform: translate(0, -50%); }
+.rail__stop:hover .rail__dot { transform: scale(1.35); border-color: var(--brick); }
+
+/* --- phone / tablet: globe button + itinerary sheet --- */
+.rail-fab {
+  position: fixed; z-index: 45; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: 58px; height: 58px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+  background: var(--ink); color: var(--fog);
+  box-shadow: 0 10px 26px rgba(30,35,41,.35), 0 0 0 1px rgba(234,236,238,.08) inset;
+  display: none; place-items: center;
+  opacity: 0; transform: translateY(14px) scale(.9); pointer-events: none;
+  transition: opacity .3s ease, transform .3s ease;
+}
+.rail-fab.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+.rail-fab__ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: rgba(234,236,238,.14); stroke-width: 2.5; }
+.ring-fg { fill: none; stroke: var(--brick); stroke-width: 2.5; stroke-linecap: round; transition: stroke-dashoffset .2s linear; }
+.rail-fab__globe { width: 34px; height: 34px; display: block; position: relative; }
+
+.rail-sheet { position: fixed; inset: 0; z-index: 150; }
+.rail-sheet[hidden] { display: none; }
+.rail-sheet__backdrop { position: absolute; inset: 0; background: rgba(20,24,29,.55); opacity: 0; transition: opacity .28s ease; }
+.rail-sheet__panel {
+  position: absolute; left: 0; right: 0; bottom: 0; max-height: 82svh; overflow: auto;
+  background: var(--ink); color: var(--fog); border-radius: 18px 18px 0 0;
+  padding: 10px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+  transform: translateY(100%); transition: transform .3s cubic-bezier(.2,.8,.2,1);
+  box-shadow: 0 -20px 50px rgba(0,0,0,.35);
+}
+.rail-sheet.is-open .rail-sheet__backdrop { opacity: 1; }
+.rail-sheet.is-open .rail-sheet__panel { transform: none; }
+.rail-sheet__grab { width: 38px; height: 4px; border-radius: 4px; background: rgba(234,236,238,.25); margin: 0 auto 14px; }
+.rail-sheet__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.rail-sheet__eyebrow { color: var(--muted-dark); font-size: 11px; }
+.rail-sheet__eyebrow b { color: var(--fog); font-weight: 500; }
+.rail-sheet__title { font-size: 34px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; font-variation-settings: "wdth" 88; margin-top: 6px; }
+.rail-sheet__close {
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(234,236,238,.2);
+  background: transparent; color: var(--fog); font-size: 22px; line-height: 1; cursor: pointer; flex: none;
+}
+.rail-sheet__list { list-style: none; margin: 0; padding: 0 0 0 0; position: relative; }
+.rail-sheet__list::before { /* the flight path */
+  content: ""; position: absolute; left: 6px; top: 22px; bottom: 22px; border-left: 1.5px dashed rgba(234,236,238,.25);
+}
+.rail-sheet__item { position: relative; padding: 2px 0; }
+.rail-sheet__stop {
+  width: 100%; display: grid; grid-template-columns: 14px 30px 1fr auto; align-items: center; gap: 10px;
+  min-height: 54px; padding: 0; background: none; border: 0; color: inherit; text-align: left; cursor: pointer;
+}
+.rail-sheet__mark { width: 13px; height: 13px; border-radius: 50%; background: var(--ink); border: 1.5px solid rgba(234,236,238,.45); position: relative; z-index: 1; }
+.rail-sheet__num { color: var(--muted-dark); font-size: 11px; }
+.rail-sheet__name { font-size: 21px; font-weight: 700; letter-spacing: -0.015em; }
+.rail-sheet__here { display: none; color: var(--brick); font-size: 10px; }
+.rail-sheet__item.is-current .rail-sheet__mark { background: var(--brick); border-color: var(--brick); box-shadow: 0 0 0 4px rgba(200,75,75,.25); }
+.rail-sheet__item.is-current .rail-sheet__here { display: inline; }
+.rail-sheet__item.is-current .rail-sheet__num { color: var(--brick); }
+.rail-sheet__subs { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 0 12px 54px; }
+.rail-sheet__sub {
+  min-height: 36px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  background: rgba(234,236,238,.07); border: 1px solid rgba(234,236,238,.16); color: var(--fog);
+  font-size: 14px;
+}
+.rail-sheet__sub:active, .rail-sheet__stop:active .rail-sheet__name { color: var(--brick); }
+html.rail-lock, html.rail-lock body { overflow: hidden; }
+
+/* which one shows where */
+@media (min-width: 1200px) {
+  .rail-sheet { display: none !important; }
+}
+@media (max-width: 1199px) {
+  .rail { display: none; }
+  .rail-fab { display: grid; }
+}
+@media (max-width: 1199px) { .stack-progress { display: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  .rail, .rail__pin, .rail-fab, .rail-sheet__panel, .rail-sheet__backdrop, .ring-fg { transition: none !important; }
+}

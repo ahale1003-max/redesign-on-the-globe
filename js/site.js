@@ -88,6 +88,7 @@
     el.id = "contact";
     el.className = "contact";
     el.setAttribute("data-theme", "dark");
+    el.setAttribute("data-rail", "Let's talk");
     el.innerHTML = `
       <svg class="contact__dots" viewBox="0 0 400 400" aria-hidden="true">${dotGlobe()}</svg>
       <div class="wrap">

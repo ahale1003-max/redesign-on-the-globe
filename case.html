@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
   <!-- Vercel Web Analytics: cookie-free visit counts -->
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -59,7 +59,7 @@
         ? `<ul class="chapter__list">${s.list.map((li, j) => `<li><span>${pad(j + 1)}</span>${li}</li>`).join("")}</ul>`
         : `<div class="chapter__text">${(s.body || []).map((t) => `<p>${t}</p>`).join("")}</div>`;
       const block = `
-        <article class="chapter">
+        <article class="chapter" data-rail-sub="${s.label}">
           <p class="chapter__label label"><span class="n">${pad(i + 1)}</span>${s.label}</p>
           <div class="reveal">
             <h2 class="chapter__title">${s.title}</h2>
@@ -80,7 +80,7 @@
     const next = others[0];
 
     root.innerHTML = `
-      <section class="case-hero" data-theme="dark">
+      <section class="case-hero" data-theme="dark" data-rail="The story">
         <div class="wrap">
           <nav class="crumbs label" aria-label="Breadcrumb">
             <a href="work.html">Work</a><span>/</span><a href="work.html#${region.id}">${region.name}</a><span>/</span><span>${p.short || p.client}</span>
@@ -98,7 +98,7 @@
         </div>
       </section>
 
-      <section class="case-stage" data-theme="dark">
+      <section class="case-stage" data-theme="dark" data-rail="Live site">
         <div class="wrap">
           <div class="live reveal">
             <div class="live__bar">
@@ -111,7 +111,7 @@
         </div>
       </section>
 
-      <section class="case-body" data-theme="light">
+      <section class="case-body" data-theme="light" data-rail="Case study">
         <div class="wrap">${chapters}</div>
       </section>
 
@@ -126,7 +126,7 @@
     window.__OTG_CASE = p;
   })();
   </script>
-  <script src="js/site.js?v=6"></script>
+  <script src="js/site.js?v=7"></script>
   <script>
   (function () {
     const p = window.__OTG_CASE;
@@ -136,5 +136,6 @@
     OTG.tabsFor(document.querySelector("[data-tabs]"), preview);
   })();
   </script>
+  <script src="js/rail.js?v=1"></script>
 </body>
 </html>
