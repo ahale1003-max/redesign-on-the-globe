@@ -13,7 +13,7 @@ globalThis.SITE = {
   //   "sample"  shows a made-up schedule to try it out. Nothing reaches Tanner. Don't launch with this.
   //   a link    the booking server's address, like https://stratford-sanitation-booking.NAME.workers.dev
   // Run the build after changing it, so the site's security rules allow the server.
-  scheduleEndpoint: "sample", // DEMO COPY on ontheglobemarketing.com: made-up schedule, nothing reaches Tanner
+  scheduleEndpoint: "sample", // DEMO COPY: made-up schedule, nothing reaches Tanner
   // Optional spam check (Cloudflare Turnstile). Paste its site key here and run the build.
   turnstileSiteKey: "",
 
