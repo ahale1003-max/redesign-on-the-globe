@@ -34,7 +34,7 @@
   <main id="main" data-case></main>
   <footer data-footer></footer>
 
-  <script src="data/projects.js?v=2"></script>
+  <script src="data/projects.js?v=3"></script>
   <script>
   // Render the case study before site.js wires up reveals + nav theming.
   (function () {
@@ -107,7 +107,7 @@
             </div>
             <div class="live__view" data-view></div>
           </div>
-          <p class="live__note label"><span>This is the real site — click around.</span><span>${p.city}</span></p>
+          <p class="live__note label"><span>${p.previewNote || "This is the real site — click around."}</span><span>${p.city}</span></p>
         </div>
       </section>
 

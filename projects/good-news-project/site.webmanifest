@@ -1,0 +1,10 @@
+{
+  "name": "Good News Project",
+  "short_name": "Good News",
+  "description": "Wausau, WI nonprofit: medical equipment lending, electronics recycling and service trips.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#fbf8f1",
+  "theme_color": "#2f5a1f",
+  "icons": [{ "src": "assets/img/logo.png", "sizes": "500x483", "type": "image/png" }]
+}

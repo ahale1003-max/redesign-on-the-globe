@@ -1,0 +1,10 @@
+{
+  "updated": "2026",
+  "items": [
+    { "id": "general",  "label": "General electronics",               "hint": "TVs, computers, printers, cords, small appliances", "unit": "lb",      "price": 0.49 },
+    { "id": "lithium",  "label": "Rechargeable batteries",            "hint": "Under 300Wh — all rechargeable types",               "unit": "lb",      "price": 2.29 },
+    { "id": "damaged",  "label": "Damaged or unlabeled batteries",    "hint": "Structurally damaged or no label",                  "unit": "lb",      "price": 4.99 },
+    { "id": "lead",     "label": "Car, RV & boat batteries",          "hint": "Lead-acid, any size",                                "unit": "battery", "price": 5.00 },
+    { "id": "smoke",    "label": "Smoke detectors (ionization)",      "hint": "Contain a tiny amount of radioactive material",      "unit": "each",    "price": 15.00 }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "organization": {
+    "name": "Good News Project, Inc.",
+    "tagline": "Be the Good, for the environment and each other.",
+    "mission": "Fulfilling needs at home and abroad through meaningful service opportunities.",
+    "founded": 1983,
+    "phone": "715-843-5985",
+    "address": { "street": "1106 N. Fifth St.", "city": "Wausau", "state": "WI", "zip": "54403-3584" },
+    "timezone": "America/Chicago"
+  },
+  "hours": {
+    "help":   { "label": "HELP equipment lending", "days": [1, 2, 3, 4, 5], "open": "09:00", "close": "16:00" },
+    "ecycle": { "label": "e-CYCLING drop-off",     "days": [5],             "open": "09:00", "close": "16:00" }
+  },
+  "stats": {
+    "poundsRecycledAllTime": 3808540,
+    "poundsRecycled2025": 235743,
+    "helpPeoplePerYear": 2000,
+    "volunteers2025": 234,
+    "volunteerHours2025": 6140,
+    "volunteerValue2025": 208760,
+    "peopleHousedAbroad": 1400,
+    "yearsOfService": 43
+  },
+  "campaign": {
+    "goal": 950000,
+    "raised": 998213,
+    "phasedCompletion": 81,
+    "finalPhase": "Loading dock renovation"
+  }
+}

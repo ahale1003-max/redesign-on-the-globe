@@ -183,6 +183,83 @@ window.OTG_DATA = {
           }
         ]
       }
+    },
+    {
+      slug: "good-news-project",
+      client: "Good News Project, Inc.",
+      short: "Good News Project",
+      region: "wisconsin",
+      city: "Wausau, WI",
+      coords: [-89.627, 44.968],
+      year: "2026 · Preview",
+      category: "Nonprofit",
+      services: ["Website redesign", "Development", "Local SEO", "Content structure"],
+      summary:
+        "A Wausau nonprofit that lends medical equipment, recycles electronics and serves in the West Indies, all from one warehouse on North 5th Street. Four programs, one website that sends every visitor to the right one. This is a preview: the site isn't live yet.",
+
+      // Preview copy of the site in /projects/good-news-project/ (noindex; forms send nothing)
+      live: "projects/good-news-project/index.html",
+      previewNote: "A preview of the new site, before launch. Click around.",
+      pages: [
+        { label: "Home", src: "projects/good-news-project/index.html", shot: "img/work/goodnews-index.jpg" },
+        { label: "HELP", src: "projects/good-news-project/programs/help.html", shot: "img/work/goodnews-help.jpg" },
+        { label: "e-CYCLING", src: "projects/good-news-project/programs/e-cycling.html", shot: "img/work/goodnews-ecycling.jpg" },
+        { label: "HELP Truck", src: "projects/good-news-project/programs/mobile-help-truck.html", shot: "img/work/goodnews-truck.jpg" }
+      ],
+      cover: "img/work/goodnews-index.jpg",
+      mobileShot: "img/work/goodnews-mobile.jpg",
+
+      caseStudy: {
+        lede:
+          "Good News Project has been doing good in Wausau since 1983. People borrow a wheelchair from them, drop off an old TV on a Friday, or volunteer on a trip to St. Lucia. Those are three very different visits, and the website needed to handle all of them. This is a preview of the new site, shared before launch.",
+        sections: [
+          {
+            label: "The starting point",
+            title: "Four programs, one front door.",
+            body: [
+              "Good News Project runs four programs out of one warehouse: HELP, which lends medical equipment like wheelchairs, walkers and hospital beds; the Mobile HELP Truck, which brings that equipment to 11 rural towns; e-CYCLING, an electronics drop-off every Friday; and service trips to the West Indies.",
+              "Each program has a different visitor with a different question. Someone whose dad is coming home from the hospital needs a bed this week. Someone cleaning out the garage needs to know what a TV costs to recycle. The site had to get each of them to their answer fast."
+            ]
+          },
+          {
+            label: "What we noticed",
+            title: "The answers people need are the details.",
+            body: [
+              "Most visitors are looking for one thing: hours, prices, what you can borrow, or whether the truck comes to their town. Those details were there, but hard to find.",
+              "And the people searching aren't searching for the name. They type “borrow wheelchair Wausau” or “electronics recycling Wausau WI.” So every page needed to be built around what people actually type into Google."
+            ]
+          },
+          {
+            label: "The thinking",
+            title: "Answer the question before the phone call.",
+            body: [
+              "The top of every page shows whether HELP and e-CYCLING are open right now, with the phone number one tap away. Each program got its own page with the steps, the hours and the price in plain language.",
+              "We added small tools where they save a call: an e-CYCLING estimator that guesses what your drop-off will cost, and a town finder for the Mobile HELP Truck. Hours, prices and stats live in simple data files, so the staff can change a number once and the whole site updates."
+            ]
+          },
+          {
+            label: "What we built",
+            title: "A nonprofit site that works as hard as its volunteers.",
+            list: [
+              "A page for each program, with how it works, hours and contact",
+              "A live “open now” status for HELP and e-CYCLING",
+              "An e-CYCLING cost estimator with the full price list",
+              "A Mobile HELP Truck town finder for all 11 stops",
+              "A Capital Campaign page with progress bars and before-and-after photos",
+              "Volunteer and donate pages that make the next step obvious",
+              "Local SEO: page titles for local searches, structured data, and FAQs",
+              "Mobile-first, with call and directions buttons always within reach"
+            ]
+          },
+          {
+            label: "Where it goes next",
+            title: "New photos, then launch.",
+            body: [
+              "Next is a facility tour to shoot new photos and video: the lending room, the Friday drop-off line, the truck on a town stop and the finished loading dock. Then we confirm the truck schedule and connect the forms, and the site goes live."
+            ]
+          }
+        ]
+      }
     }
   ]
 };
