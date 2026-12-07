@@ -132,6 +132,7 @@
             <li><a href="work.html">Work</a></li>
             <li><a href="index.html#services">Services</a></li>
             <li><a href="about.html">About</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
           </ul></div>
           <div><h4>Services</h4><ul>
             <li><a href="index.html#svc-websites">Websites</a></li>
@@ -147,7 +148,7 @@
           </ul></div>
         </div>
         <div class="contact__base label">
-          <span>© ${new Date().getFullYear()} On The Globe Marketing · <a class="contact__legal" href="privacy.html">Privacy</a></span>
+          <span>© ${new Date().getFullYear()} On The Globe Marketing · <span class="contact__where">Wausau, WI · Serving central Wisconsin</span> · <a class="contact__legal" href="privacy.html">Privacy</a></span>
           <span class="coord" data-clock>—</span>
         </div>
       </div>`;
