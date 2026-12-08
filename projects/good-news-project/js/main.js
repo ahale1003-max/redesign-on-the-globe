@@ -38,6 +38,35 @@
     onScroll();
   }
 
+  /* ---------- Mobile quick-action dock: tuck away on scroll down, glide back on scroll up ---------- */
+  var dock = $(".action-bar");
+  if (dock) {
+    var lastY = window.scrollY;
+    var travel = 0;          // distance scrolled in the current direction
+    var ticking = false;
+    var idleTimer;
+    var setDock = function (show) { dock.classList.toggle("is-hidden", !show); };
+    var update = function () {
+      ticking = false;
+      var y = window.scrollY;
+      var dy = y - lastY;
+      lastY = y;
+      if (dy === 0) return;
+      // reset the travel counter when the direction changes, so tiny finger wobbles don't flicker it
+      travel = (dy > 0) === (travel > 0) ? travel + dy : dy;
+      var nearTop = y < 120;
+      var nearBottom = window.innerHeight + y > document.documentElement.scrollHeight - 80;
+      if (nearTop || nearBottom || travel < -24) setDock(true);
+      else if (travel > 36) setDock(false);
+      // once scrolling settles, bring it back gently
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(function () { setDock(true); }, 900);
+    };
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+  }
+
   /* ---------- Mobile menu ---------- */
   var menuBtn = $(".menu-btn");
   var nav = $("#site-nav");
@@ -49,6 +78,7 @@
     menuBtn.setAttribute("aria-expanded", String(open));
     menuBtn.textContent = open ? "✕ Close" : "☰ Menu";
     document.body.style.overflow = open ? "hidden" : "";
+    if (dock) dock.classList.toggle("is-hidden", open);
   }
   if (menuBtn && nav) {
     menuBtn.addEventListener("click", function () { setMenu(!nav.classList.contains("is-open")); });

@@ -423,14 +423,37 @@ p { margin: 0 0 1em; }
 @media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } }
 
-/* Mobile sticky action bar */
+/* Mobile quick-action dock — a small floating pill that tucks away while you
+   scroll down to read, and glides back when you scroll up or stop. */
 .action-bar { display: none; }
 @media (max-width: 700px) {
-  .action-bar { display: grid; grid-template-columns: 1fr 1fr 1fr; position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; background: var(--paper); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(0,0,0,.08); }
-  .action-bar a { text-align: center; padding: .7rem .2rem; font-weight: 800; font-size: .85rem; text-decoration: none; color: var(--forest-ink); }
-  .action-bar a span { display: block; font-size: 1.2rem; }
+  .action-bar {
+    display: flex; gap: 4px;
+    position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 45;
+    padding: 4px;
+    background: rgba(255, 255, 255, .94);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
+    border: 1px solid rgba(35, 38, 31, .08);
+    border-radius: 999px;
+    box-shadow: 0 6px 24px rgba(31, 61, 20, .18);
+    transform: translate3d(-50%, 0, 0);
+    transition: transform .45s cubic-bezier(.22, .9, .25, 1), opacity .3s ease;
+    will-change: transform;
+  }
+  .action-bar.is-hidden { transform: translate3d(-50%, calc(100% + 28px), 0); opacity: 0; pointer-events: none; }
+  .action-bar a {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 38px; padding: 0 14px; border-radius: 999px;
+    font-size: .82rem; font-weight: 800; letter-spacing: .01em; white-space: nowrap;
+    color: var(--forest-ink); text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .2s, transform .15s;
+  }
+  .action-bar a:active { transform: scale(.95); background: var(--leaf-soft); }
+  .action-bar svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
   .action-bar a.donate { background: var(--help-red); color: #fff; }
-  body { padding-bottom: 64px; }
+  .action-bar a.donate:active { background: #861c23; }
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
 }
 
 /* Reveal on scroll */
@@ -461,3 +484,25 @@ p { margin: 0 0 1em; }
 
 /* Designer credit line */
 .footer-credit { flex-basis: 100%; text-align: center; opacity: .8; font-size: .82rem; }
+
+/* ---------- Phone polish: smaller controls, clearer breaks between sections ---------- */
+@media (max-width: 700px) {
+  body { font-size: 1rem; }
+  .section { padding: 2.75rem 0; }
+  .section + .section:not(.section--forest):not(.section--barn):not(.section--paper) { border-top: 1px solid var(--line); }
+  .btn { padding: .68rem 1.15rem; font-size: .93rem; }
+  .btn-row { gap: .6rem; margin-top: 1.2rem; }
+  .hero { padding: 1.75rem 0 2.75rem; }
+  .hero__collage { min-height: 300px; }
+  .hero__badge { width: 104px; height: 104px; font-size: 1.25rem; }
+  .hero__badge strong { font-size: 1.6rem; }
+  .lead { font-size: 1.05rem; }
+  .eyebrow { font-size: 1.35rem; }
+  .stat { padding: 1.1rem .8rem; }
+  .stat__label { font-size: .85rem; }
+  .card__body { padding: 1.1rem 1.1rem 1.3rem; }
+  .grid { gap: 1.1rem; }
+  .cta-band { padding: 1.75rem 1.4rem; }
+  .page-hero { padding: 1.75rem 0 2rem; }
+  .faq summary { padding: .95rem 2.6rem .95rem 1.1rem; }
+}
