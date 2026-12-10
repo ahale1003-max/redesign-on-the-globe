@@ -323,14 +323,14 @@
     panel.querySelector("[data-panel-meta]").textContent = `${fmtCoord(r.pin)} — ${pad(list.length)} project${list.length === 1 ? "" : "s"}`;
     panel.querySelector("[data-panel-list]").innerHTML = list
       .map(
-        (p) => `
-        <a class="mini-project" href="case.html?p=${p.slug}">
-          <div class="mini-project__img"><img src="${p.cover}" alt="" loading="lazy"></div>
-          <div class="mini-project__body">
-            <div class="mini-project__title">${p.client}</div>
-            <div class="mini-project__meta label"><span>${p.city}</span><span>${p.category}</span></div>
-            <div class="mini-project__go text-link">Read the case study <span aria-hidden="true">→</span></div>
-          </div>
+        (p, i) => `
+        <a class="mini-project" href="case.html?p=${p.slug}" style="--d:${i * 60}ms">
+          <span class="mini-project__img"><img src="${p.cover}" alt="" loading="lazy"></span>
+          <span class="mini-project__body">
+            <span class="mini-project__title">${p.short || p.client}</span>
+            <span class="mini-project__meta label">${p.city} · ${p.category}</span>
+          </span>
+          <span class="mini-project__go" aria-hidden="true">→</span>
         </a>`
       )
       .join("");
