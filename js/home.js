@@ -67,6 +67,74 @@
     head.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); jump(); } });
   });
 
+  /* ---------- Phones: each service is a compact row that drops open ---------- */
+  // Wrap each card's details in a drawer (harmless on desktop: display: contents)
+  cards.forEach((c, idx) => {
+    const head = c.querySelector(".svc__head");
+    const body = c.querySelector(".svc__body");
+    if (!head || !body) return;
+    const drawer = document.createElement("div");
+    drawer.className = "svc__drawer";
+    drawer.id = "svc-drawer-" + idx;
+    const clip = document.createElement("div");
+    clip.className = "svc__clip";
+    body.parentNode.insertBefore(drawer, body);
+    clip.appendChild(body);
+    drawer.appendChild(clip);
+    const icon = document.createElement("span");
+    icon.className = "svc__toggle";
+    icon.setAttribute("aria-hidden", "true");
+    head.appendChild(icon);
+    head.addEventListener("click", () => { if (!isStacked()) setOpen(c, !c.classList.contains("is-open"), true); });
+    head.addEventListener("keydown", (e) => {
+      if (!isStacked() && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setOpen(c, !c.classList.contains("is-open"), true); }
+    });
+    // the side navigator / links can ask for a card to open
+    c.addEventListener("svc:open", () => { if (!isStacked()) setOpen(c, true, false); });
+  });
+  function setOpen(card, open, keepInView) {
+    // one open at a time keeps the list short
+    if (open) cards.forEach((o) => { if (o !== card && o.classList.contains("is-open")) setOpen(o, false); });
+    card.classList.toggle("is-open", open);
+    const head = card.querySelector(".svc__head");
+    head.setAttribute("aria-expanded", open ? "true" : "false");
+    card.querySelector(".svc__drawer").setAttribute("aria-hidden", open ? "false" : "true");
+    if (open && keepInView) {
+      // a card closing above this one pulls it upward; follow it once things settle
+      setTimeout(() => {
+        const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 72;
+        const top = card.getBoundingClientRect().top;
+        if (top < navH + 8) window.scrollTo({ top: window.scrollY + top - navH - 12, behavior: reduceMotion ? "auto" : "smooth" });
+      }, reduceMotion ? 0 : 420);
+    }
+  }
+  function syncMode() {
+    cards.forEach((c) => {
+      const head = c.querySelector(".svc__head");
+      const drawer = c.querySelector(".svc__drawer");
+      if (!drawer) return;
+      if (isStacked()) {
+        head.removeAttribute("role"); head.removeAttribute("aria-expanded"); head.removeAttribute("aria-controls");
+        drawer.removeAttribute("aria-hidden");
+      } else {
+        head.setAttribute("role", "button");
+        head.setAttribute("aria-controls", drawer.id);
+        const open = c.classList.contains("is-open");
+        head.setAttribute("aria-expanded", open ? "true" : "false");
+        drawer.setAttribute("aria-hidden", open ? "false" : "true");
+      }
+    });
+  }
+  syncMode();
+  if (stackedMQ.addEventListener) stackedMQ.addEventListener("change", syncMode);
+  // links like index.html#svc-websites open that card on phones
+  function openFromHash() {
+    const c = location.hash && cards.find((x) => "#" + x.id === location.hash);
+    if (c) c.dispatchEvent(new Event("svc:open"));
+  }
+  openFromHash();
+  window.addEventListener("hashchange", openFromHash);
+
   // A sticky card taller than the screen would be covered before its bottom
   // half is seen. Those stick by their bottom edge while they're in front,
   // then slide back down to their own tab slot as the next card covers them,

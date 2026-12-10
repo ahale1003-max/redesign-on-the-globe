@@ -46,6 +46,7 @@
     // service cards are sticky: their own header knows how to scroll to them
     const head = sub.el.querySelector(".svc__head");
     if (head && window.matchMedia("(min-width: 761px)").matches) { head.click(); return; }
+    sub.el.dispatchEvent(new Event("svc:open")); // phones: drop that card open
     jumpTo(sub.el);
   }
 
