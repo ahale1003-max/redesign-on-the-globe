@@ -165,7 +165,8 @@ function render() {
     + `<tr><td>Travel<small>${travelNote}</small></td><td>${e.travel ? money(e.travel.cost) : "--"}</td></tr>`;
 
   const callOnly = e.outOfRange || e.tooSmall;
-  $("total").textContent = callOnly ? "Call us" : `${money(e.low)} to ${money(e.high)}`;
+  const range = e.low === e.high ? money(e.low) : `${money(e.low)} to ${money(e.high)}`;
+  $("total").textContent = callOnly ? "Call us" : range;
   $("total-label").textContent = e.tooSmall ? "Price" : e.needsCall ? "Rough guess" : e.travel ? "Estimate" : "Before travel";
   $("far-note").hidden = !e.outOfRange;
   $("call-note").hidden = !e.needsCall || e.outOfRange;
@@ -199,7 +200,7 @@ function details(e) {
     `Distance: ${state.miles == null ? "unknown" : `${state.miles.toFixed(1)} miles from the ${state.station.name} station`}`,
     `Tank: ${e.tooSmall ? `under ${gal(PRICING.callBelowGallons)}` : e.sizeUnsure ? "size unknown" : gal(e.size.gallons)}, ${e.type.label.toLowerCase()}`,
     `Extras: ${e.addons.map((a) => a.label + (a.price == null ? " (to be quoted)" : "")).join(", ") || "none"}`,
-    `Estimate shown: ${e.outOfRange ? "outside the usual range" : e.tooSmall ? "call for a price" : `${money(e.low)} to ${money(e.high)}`}`,
+    `Estimate shown: ${e.outOfRange ? "outside the usual range" : e.tooSmall ? "call for a price" : e.low === e.high ? money(e.low) : `${money(e.low)} to ${money(e.high)}`}`,
     `Notes: ${state.notes || "none"}`,
   ];
 }

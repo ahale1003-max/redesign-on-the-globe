@@ -4,11 +4,11 @@ globalThis.PRICING = {
   // Leave false now that the prices are Tanner's. true puts a "sample prices" stamp on the ticket.
   isSamplePricing: false,
 
-  // Shown as a low-to-high range, this far either side of the total.
+  // 0 shows Tanner's exact price. A number like 10 would show a range that far either side of the total.
   // When someone ticks a "not sure" box, the range instead runs from the cheapest
   // the job could be (smallest tank, no extras) to the dearest (biggest tank,
   // every extra). That's worked out from the prices below, so it follows them.
-  rangePercent: 10,
+  rangePercent: 0,
 
   travel: {
     freeMiles: 10,      // one-way road miles included in the price
